@@ -1,6 +1,10 @@
-# Partial Resolution & Structural Theorems for MathOverflow #516491 (OEIS A380328) in Pure Lean 4
+# Lean 4 Formalization & Partial Analysis of MathOverflow #516491 (OEIS A380328)
 
-Zero-Mathlib, machine-checked Lean 4 (`4.36.0`) formalization of structural theorems, forced divisibility laws, prime obstructions, and infinite-family resolutions for [MathOverflow #516491](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) (*"Conjecture on 2-dense squarefree numbers (A380328)"*, asked October 28, 2026 by `user600777`; still open and unanswered as of December 2026).
+> **Prior Art & Non-Priority Notice / 非首创声明**
+>
+> **This repository does NOT claim priority or first-discovery rights (非首创声明).**
+> - **OEIS A380328** (*2-dense squarefree numbers*) was submitted by **Frank M. Jackson** (Jan 21, 2025), building on foundational theory by **Éric Saias** (1997, *Entiers à diviseurs denses 1*, J. Number Theory 62(1)) and precise asymptotics proved by **Andreas Weingartner** (2019, *Math. Comp.* 88(318), [arXiv:1705.06349](https://arxiv.org/abs/1705.06349); OEIS update Jan 23, 2025: $N(x) = c\,x/\log x + O(x/(\log x)^2)$ and $a(n) = C\,n\log(n\log n) + O(n)$), along with parity observations by **Robert Israel** (Jan 23, 2025).
+> - This repository is an **independent Lean 4 (`4.36.0`) formalization and partial analysis** of the $T(j,n)$ / $b(n)$ periodicity conjecture posed on [MathOverflow #516491](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) (asked Oct 28, 2026 by `user600777`), presented solely as a machine-checked formal verification study.
 
 ---
 
@@ -8,7 +12,7 @@ Zero-Mathlib, machine-checked Lean 4 (`4.36.0`) formalization of structural theo
 
 Let $a(n)$ be [OEIS A380328](https://oeis.org/A380328) (2-dense squarefree numbers: squarefree positive integers whose sorted divisors $1 = d_1 < d_2 < \dots < d_r = m$ satisfy $d_{i+1} \le 2 d_i$).
 
-For $j, n \ge 1$, define:
+For $j, n \ge 1$, MathOverflow #516491 defines:
 - $T(j, n)$ as the smallest integer $k \ge 1$ such that
   $$\gcd\!\left(j + (2n - 1)\binom{k}{2},\ (2n - 1)k\right) > 1.$$
 - $b(n)$ as the smallest integer $q \ge 1$ such that
@@ -23,7 +27,7 @@ For $j, n \ge 1$, define:
 
 ## Formalized Results (`OeisA380328.lean`)
 
-Every theorem below is formally proved in pure Lean 4 (zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`):
+Every theorem below is formally verified in pure Lean 4 (zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`):
 
 | Lean Theorem | Formal Statement Summary | Status |
 | :--- | :--- | :--- |
@@ -42,6 +46,15 @@ Every theorem below is formally proved in pure Lean 4 (zero Mathlib dependencies
 | `OeisA380328.isB_exact_of_supported_on_three_five_and_prime` | Complete resolution whenever $\operatorname{supp}(2n - 1) = \{3, 5, p\}$ ($p \ge 7$ prime): $b(n) = 30p$ if $p \le 59$, and $b(n) = 30$ if $p \ge 61$ | Unconditional (infinite family) |
 
 *Scope note*: The general conjecture for arbitrary $3 \mid (2n - 1)$ remains open; the file settles $3 \nmid (2n - 1)$ as well as infinite 2-prime and 3-prime families ($\{3, p\}$ and $\{3, 5, p\}$), establishes forced divisibility by $6$ and $30$, dyadic band obstructions, Conjecture 2's forward direction, and a conditional reduction.
+
+---
+
+## References & Prior Art
+
+1. Frank M. Jackson, [OEIS A380328: 2-dense squarefree numbers](https://oeis.org/A380328) (2025).
+2. Éric Saias, *Entiers à diviseurs denses 1*, J. Number Theory **62** (1997), 163–191.
+3. Andreas Weingartner, *On the constant factor in several related asymptotic estimates*, Math. Comp. **88** (2019), 1883–1902 ([arXiv:1705.06349](https://arxiv.org/abs/1705.06349); OEIS A380328 comments updated Jan 23, 2025).
+4. `user600777`, [MathOverflow #516491: Conjecture on 2-dense squarefree numbers (A380328)](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) (Oct 28, 2026).
 
 ---
 

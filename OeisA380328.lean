@@ -1,10 +1,15 @@
 /-!
-# OeisA380328.lean — Structural Theorems & Partial Resolution of MathOverflow #516491
+# OeisA380328.lean — Lean 4 Formalization (Non-Priority / Partial Study) of MathOverflow #516491
 ## Conjecture on 2-Dense Squarefree Numbers (OEIS A380328)
 
-Source problem (open, unanswered as of Dec 5, 2026):
-  https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328
-  https://oeis.org/A380328
+Source problem & prior work:
+  https://oeis.org/A380328 (submitted by Frank M. Jackson, Jan 2025)
+  - Asymptotic distribution N(x) ~ c * x / log(x) and 2-dense theory established earlier by
+    Éric Saias (1997, J. Number Theory) and Andreas Weingartner (2019, Math. Comp.; OEIS update Jan 2025).
+  - Periodicity conjecture T(j, n) / b(n) posed on MathOverflow #516491 (Oct 28, 2026):
+    https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328
+  - Note: This file is an independent Lean 4 formalization and partial analysis (not claiming
+    priority over OEIS A380328 or existing asymptotic/structural results on 2-dense squarefree numbers).
 
 ### Problem Statement
 For positive integers `j, n`, let:
