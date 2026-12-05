@@ -1,6 +1,6 @@
 # Partial Resolution & Structural Theorems for MathOverflow #516491 (OEIS A380328) in Pure Lean 4
 
-Zero-Mathlib, machine-checked Lean 4 (`4.36.0`) formalization of structural theorems and partial resolution results for [MathOverflow #516491](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) (*"Conjecture on 2-dense squarefree numbers (A380328)"*, asked October 28, 2026 by `user600777`; still open and unanswered as of December 2026).
+Zero-Mathlib, machine-checked Lean 4 (`4.36.0`) formalization of structural theorems, forced divisibility laws, prime obstructions, and infinite-family resolutions for [MathOverflow #516491](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) (*"Conjecture on 2-dense squarefree numbers (A380328)"*, asked October 28, 2026 by `user600777`; still open and unanswered as of December 2026).
 
 ---
 
@@ -35,8 +35,13 @@ Every theorem below is formally proved in pure Lean 4 (zero Mathlib dependencies
 | `OeisA380328.no_smallest_nondivisor_in_upper_half` | If $3 \mid (2n-1)$ and $q$ is a valid period, the smallest prime $p \mid (2n-1)$ with $p \nmid q$ cannot satisfy $q < p < 2q$ | Unconditional |
 | `OeisA380328.no_unique_nondivisor_prime` | If $3 \mid (2n-1)$ and $q$ is a valid period, there cannot be a unique prime $p \mid (2n-1)$ with $p \le 2q$ and $p \nmid q$ | Unconditional |
 | `OeisA380328.isB_properties_of_divisibility` | Under the hypothesis $\forall p \text{ prime},\ p \mid (2n-1) \to p \le 2q \to p \mid q$ at $q = b(n)$, proves $q$ is even, squarefree, has only $2$ or factors of $2n-1$ as prime divisors, and satisfies the 2-density prime-gap condition on $q/2$ | Conditional |
+| `OeisA380328.six_dvd_of_isValidPeriod` | When $3 \mid (2n - 1)$, every valid period $q$ satisfies $6 \mid q$ | Unconditional |
+| `OeisA380328.thirty_dvd_of_isValidPeriod` | When $3 \mid (2n - 1)$ and $5 \mid (2n - 1)$, every valid period $q$ satisfies $30 \mid q$ | Unconditional |
+| `OeisA380328.no_smallest_nondivisor_in_dyadic_band` | For every $k \ge 1$, the smallest non-divisor prime $p \mid (2n - 1)$ cannot satisfy $q < 2^k p < q + p$ (e.g. $p \notin (q/2, q)$ for $k=1$) | Unconditional |
+| `OeisA380328.isB_exact_of_supported_on_three_and_prime` | Complete resolution whenever $\operatorname{supp}(2n - 1) = \{3, p\}$ ($p \ge 5$ prime): $b(n) = 6p$ if $p \le 11$, and $b(n) = 6$ if $p \ge 13$ | Unconditional (infinite family) |
+| `OeisA380328.isB_exact_of_supported_on_three_five_and_prime` | Complete resolution whenever $\operatorname{supp}(2n - 1) = \{3, 5, p\}$ ($p \ge 7$ prime): $b(n) = 30p$ if $p \le 59$, and $b(n) = 30$ if $p \ge 61$ | Unconditional (infinite family) |
 
-*Scope note*: The full conjecture for all $n \ge 1$ with $3 \mid (2n - 1)$ remains open; the theorems above provide the unconditional $3 \nmid (2n - 1)$ solution, exact reduction, one direction of Conjecture 2, structural prime obstructions, and conditional factorization/2-density consequences.
+*Scope note*: The general conjecture for arbitrary $3 \mid (2n - 1)$ remains open; the file settles $3 \nmid (2n - 1)$ as well as infinite 2-prime and 3-prime families ($\{3, p\}$ and $\{3, 5, p\}$), establishes forced divisibility by $6$ and $30$, dyadic band obstructions, Conjecture 2's forward direction, and a conditional reduction.
 
 ---
 
@@ -53,6 +58,11 @@ Running `lean OeisA380328.lean` (Lean `4.36.0`) exits with code `0`, zero warnin
 'OeisA380328.no_smallest_nondivisor_in_upper_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.no_unique_nondivisor_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isB_properties_of_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.six_dvd_of_isValidPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.thirty_dvd_of_isValidPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.no_smallest_nondivisor_in_dyadic_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isB_exact_of_supported_on_three_and_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isB_exact_of_supported_on_three_five_and_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ---

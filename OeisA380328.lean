@@ -512,7 +512,7 @@ For any valid period `q` (with `3 ∣ 2n-1`), if `p` is the smallest prime divid
 with `p ∤ q`, then `p` CANNOT lie in the open interval `(q, 2q)`. -/
 theorem no_smallest_nondivisor_in_upper_half (n q p : Nat) (hn : 1 ≤ n)
     (h3 : 3 ∣ (2 * n - 1)) (hv : IsValidPeriod n q)
-    (hp : IsPrime p) (hpM : p ∣ 2 * n - 1) (hpnq : ¬ (p ∣ q))
+    (hp : IsPrime p) (hpM : p ∣ 2 * n - 1) (_hpnq : ¬ (p ∣ q))
     (hmin : ∀ r, IsPrime r → r ∣ 2 * n - 1 → r < p → r ∣ q) :
     ¬ (q < p ∧ p < 2 * q) := by
   rintro ⟨hqp, hp2q⟩
@@ -732,7 +732,295 @@ theorem isB_properties_of_divisibility (n q : Nat) (hn : 1 ≤ n)
       · exact False.elim (hno ⟨p, hp, hp_half, hpd, hle⟩)
       · omega
 
+
+/-! ## Section 7: Forced Divisibility (`6 ∣ q`, `30 ∣ q`), Dyadic Band Obstruction & Complete Resolution for Infinite Prime-Power Families -/
+
+theorem isPrime_three : IsPrime 3 :=
+  ⟨by omega, fun d hd => by
+    have hpos := Nat.pos_of_dvd_of_pos hd (by omega)
+    have hle := Nat.le_of_dvd (by omega) hd
+    rcases hd with ⟨t, ht⟩
+    have : d = 1 ∨ d = 2 ∨ d = 3 := by omega
+    rcases this with rfl | rfl | rfl
+    · exact Or.inl rfl
+    · omega
+    · exact Or.inr rfl⟩
+
+theorem isPrime_five : IsPrime 5 :=
+  ⟨by omega, fun d hd => by
+    have hpos := Nat.pos_of_dvd_of_pos hd (by omega)
+    have hle := Nat.le_of_dvd (by omega) hd
+    rcases hd with ⟨t, ht⟩
+    have : d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 := by omega
+    rcases this with rfl | rfl | rfl | rfl | rfl
+    · exact Or.inl rfl
+    · omega
+    · omega
+    · omega
+    · exact Or.inr rfl⟩
+
+theorem gcd_pow_two_odd_eq_one (k n : Nat) (hn : 1 ≤ n) :
+    ¬ (Nat.gcd (2 ^ k) (2 * n - 1) > 1) := by
+  rw [gcd_gt_one_iff_exists_prime (by omega)]
+  rintro ⟨p, hp, hp2k, hpM⟩
+  have hp2 : p = 2 := by
+    induction k with
+    | zero =>
+      simp at hp2k
+      have := hp.1; omega
+    | succ k ih =>
+      rw [Nat.pow_succ] at hp2k
+      rcases prime_dvd_mul hp hp2k with h1 | h2
+      · exact ih h1
+      · have := hp.1; have := Nat.le_of_dvd (by omega) h2; omega
+  rw [hp2] at hpM
+  exact two_not_dvd_odd n hn hpM
+
+/-- **Theorem 7A (Forced Divisibility by 6)**:
+For every `n ≥ 1` with `3 ∣ (2n - 1)`, EVERY valid period `q` satisfies `6 ∣ q`. -/
+theorem six_dvd_of_isValidPeriod (n q : Nat) (hn : 1 ≤ n) (h3 : 3 ∣ (2 * n - 1))
+    (hv : IsValidPeriod n q) : 6 ∣ q := by
+  rw [isValidPeriod_iff_coprime_of_dvd_three n q hn h3] at hv
+  rcases hv with ⟨hq1, hev, hiff⟩
+  have hq2 : 2 ≤ q := by omega
+  have h3q : 3 ∣ q := by
+    by_cases hmod : q % 3 = 0
+    · exact ⟨q / 3, by omega⟩
+    · exfalso
+      have hcases : q % 3 = 1 ∨ q % 3 = 2 := by omega
+      rcases hcases with hm1 | hm2
+      · -- q ≡ 1 (mod 3): j = 2 ∈ [1, q], gcd(2, 2n-1) = 1, 3 | (2 + q)
+        have h := hiff 2 (by omega) hq2
+        have hgt : Nat.gcd (2 + q) (2 * n - 1) > 1 := by
+          rw [gcd_gt_one_iff_exists_prime (by omega)]
+          exact ⟨3, isPrime_three, ⟨(2 + q) / 3, by omega⟩, h3⟩
+        have h2gt := h.mpr hgt
+        exact gcd_pow_two_odd_eq_one 1 n hn (by simpa using h2gt)
+      · -- q ≡ 2 (mod 3): j = 1 ∈ [1, q], gcd(1, 2n-1) = 1, 3 | (1 + q)
+        have h := hiff 1 (by omega) hq1
+        have hgt : Nat.gcd (1 + q) (2 * n - 1) > 1 := by
+          rw [gcd_gt_one_iff_exists_prime (by omega)]
+          exact ⟨3, isPrime_three, ⟨(1 + q) / 3, by omega⟩, h3⟩
+        have h1gt := h.mpr hgt
+        exact gcd_pow_two_odd_eq_one 0 n hn (by simp at h1gt)
+  rcases h3q with ⟨t, ht⟩
+  refine ⟨t / 2, ?_⟩
+  omega
+
+/-- **Theorem 7B (Forced Divisibility by 30)**:
+For every `n ≥ 1` with `3 ∣ (2n - 1)` and `5 ∣ (2n - 1)`, EVERY valid period `q` satisfies `30 ∣ q`. -/
+theorem thirty_dvd_of_isValidPeriod (n q : Nat) (hn : 1 ≤ n)
+    (h3 : 3 ∣ (2 * n - 1)) (h5 : 5 ∣ (2 * n - 1)) (hv : IsValidPeriod n q) : 30 ∣ q := by
+  have h6 : 6 ∣ q := six_dvd_of_isValidPeriod n q hn h3 hv
+  rw [isValidPeriod_iff_coprime_of_dvd_three n q hn h3] at hv
+  rcases hv with ⟨hq1, hev, hiff⟩
+  have hq6 : 6 ≤ q := by rcases h6 with ⟨t, ht⟩; omega
+  have h5q : 5 ∣ q := by
+    by_cases hmod : q % 5 = 0
+    · exact ⟨q / 5, by omega⟩
+    · exfalso
+      have hcases : q % 5 = 1 ∨ q % 5 = 2 ∨ q % 5 = 3 ∨ q % 5 = 4 := by omega
+      rcases hcases with hm1 | hm2 | hm3 | hm4
+      · -- q ≡ 1 (mod 5): j = 4 ≤ 6 ≤ q
+        have h := hiff 4 (by omega) (by omega)
+        have hgt : Nat.gcd (4 + q) (2 * n - 1) > 1 := by
+          rw [gcd_gt_one_iff_exists_prime (by omega)]
+          exact ⟨5, isPrime_five, ⟨(4 + q) / 5, by omega⟩, h5⟩
+        exact gcd_pow_two_odd_eq_one 2 n hn (by simpa using h.mpr hgt)
+      · -- q ≡ 2 (mod 5) and 6 | q => q ≥ 12, so j = 8 ≤ q
+        have hq12 : 12 ≤ q := by rcases h6 with ⟨t, ht⟩; omega
+        have h := hiff 8 (by omega) (by omega)
+        have hgt : Nat.gcd (8 + q) (2 * n - 1) > 1 := by
+          rw [gcd_gt_one_iff_exists_prime (by omega)]
+          exact ⟨5, isPrime_five, ⟨(8 + q) / 5, by omega⟩, h5⟩
+        exact gcd_pow_two_odd_eq_one 3 n hn (by simpa using h.mpr hgt)
+      · -- q ≡ 3 (mod 5): j = 2 ≤ q
+        have h := hiff 2 (by omega) (by omega)
+        have hgt : Nat.gcd (2 + q) (2 * n - 1) > 1 := by
+          rw [gcd_gt_one_iff_exists_prime (by omega)]
+          exact ⟨5, isPrime_five, ⟨(2 + q) / 5, by omega⟩, h5⟩
+        exact gcd_pow_two_odd_eq_one 1 n hn (by simpa using h.mpr hgt)
+      · -- q ≡ 4 (mod 5): j = 1 ≤ q
+        have h := hiff 1 (by omega) (by omega)
+        have hgt : Nat.gcd (1 + q) (2 * n - 1) > 1 := by
+          rw [gcd_gt_one_iff_exists_prime (by omega)]
+          exact ⟨5, isPrime_five, ⟨(1 + q) / 5, by omega⟩, h5⟩
+        have h1gt := h.mpr hgt
+        exact gcd_pow_two_odd_eq_one 0 n hn (by simp at h1gt)
+  rcases h6 with ⟨a, ha⟩
+  rcases h5q with ⟨b, hb⟩
+  refine ⟨q / 30, ?_⟩
+  omega
+
+/-- **Theorem 8 (Dyadic Band Obstruction)**:
+For every `n ≥ 1` with `3 ∣ (2n - 1)`, every valid period `q`, and every `k ≥ 1`,
+the smallest prime `p ∣ (2n - 1)` with `p ∤ q` CANNOT satisfy `q < 2^k * p ∧ 2^k * p < q + p`
+(equivalently, `q / 2^k < p < q / (2^k - 1)`).
+In particular, for `k = 1`, `p` CANNOT lie in `(q / 2, q)`. -/
+theorem no_smallest_nondivisor_in_dyadic_band (n q p k : Nat) (hn : 1 ≤ n) (hk : 1 ≤ k)
+    (h3 : 3 ∣ (2 * n - 1)) (hv : IsValidPeriod n q)
+    (hp : IsPrime p) (hpM : p ∣ 2 * n - 1) (_hpnq : ¬ (p ∣ q))
+    (hmin : ∀ r, IsPrime r → r ∣ 2 * n - 1 → r < p → r ∣ q)
+    (hlo : q < 2 ^ k * p) (hhi : 2 ^ k * p < q + p) : False := by
+  rw [isValidPeriod_iff_coprime_of_dvd_three n q hn h3] at hv
+  have hj1 : 1 ≤ 2 ^ k * p - q := by omega
+  have hp_lt_q : p < q := by
+    have h2k : 2 ≤ 2 ^ k := by
+      have : 2 ^ 1 ≤ 2 ^ k := Nat.pow_le_pow_right (by omega) hk
+      simpa using this
+    have : 2 * p ≤ 2 ^ k * p := Nat.mul_le_mul_right p h2k
+    omega
+  have hjq : 2 ^ k * p - q ≤ q := by omega
+  have hiff := hv.2.2 (2 ^ k * p - q) hj1 hjq
+  have hsum : 2 ^ k * p - q + q = 2 ^ k * p := by omega
+  rw [hsum] at hiff
+  have h2kp_gcd : Nat.gcd (2 ^ k * p) (2 * n - 1) > 1 := by
+    rw [gcd_gt_one_iff_exists_prime (by omega)]
+    exact ⟨p, hp, Nat.dvd_mul_left p (2 ^ k), hpM⟩
+  have hj_gcd := hiff.mpr h2kp_gcd
+  rw [gcd_gt_one_iff_exists_prime (by omega)] at hj_gcd
+  rcases hj_gcd with ⟨r, hr, hrj, hrM⟩
+  have hr_le : r ≤ 2 ^ k * p - q := Nat.le_of_dvd (by omega) hrj
+  have hr_lt : r < p := by omega
+  have hrq : r ∣ q := hmin r hr hrM hr_lt
+  have hr2kp : r ∣ 2 ^ k * p := by
+    have := Nat.dvd_add hrj hrq
+    rwa [hsum] at this
+  rcases prime_dvd_mul hr hr2kp with hr2k | hrp
+  · have : Nat.gcd (2 ^ k) (2 * n - 1) > 1 := by
+      rw [gcd_gt_one_iff_exists_prime (by omega)]
+      exact ⟨r, hr, hr2k, hrM⟩
+    exact gcd_pow_two_odd_eq_one k n hn this
+  · rcases hp.2 r hrp with h1 | h2
+    · exact absurd hr.1 (by omega)
+    · omega
+
+/-- **Theorem 9A (Complete Unconditional Resolution for All `2n - 1` Supported on `{3, p}`)**:
+For EVERY `n ≥ 1` and EVERY prime `p ≥ 5`, if `3 ∣ (2n - 1)`, `p ∣ (2n - 1)`, and every
+prime factor of `2n - 1` is `3` or `p`, then:
+  - if `p ≤ 11`, then `b(n) = 6 * p` (∈ A380328);
+  - if `p ≥ 13`, then `b(n) = 6` (∈ A380328). -/
+theorem isB_exact_of_supported_on_three_and_prime (n p : Nat) (hn : 1 ≤ n)
+    (hp : IsPrime p) (hp5 : 5 ≤ p) (h3 : 3 ∣ (2 * n - 1)) (hpM : p ∣ (2 * n - 1))
+    (hsupp : ∀ r, IsPrime r → r ∣ (2 * n - 1) → r = 3 ∨ r = p) :
+    (p ≤ 11 → IsB n (6 * p)) ∧ (13 ≤ p → IsB n 6) := by
+  constructor
+  · intro hp11
+    refine ⟨?_, ?_⟩
+    · apply isValidPeriod_of_prefix_bound n (6 * p) hn h3 (by omega) (by omega)
+      intro r hr hrM
+      left
+      rcases hsupp r hr hrM with rfl | rfl
+      · exact ⟨2 * p, by omega⟩
+      · exact ⟨6, by omega⟩
+    · intro q' hq'1 hq'lt hv'
+      have h6 : 6 ∣ q' := six_dvd_of_isValidPeriod n q' hn h3 hv'
+      have hq'6 : 6 ≤ q' := by rcases h6 with ⟨t, ht⟩; omega
+      have hpq' : p ∣ q' := by
+        apply Classical.byContradiction
+        intro hpnq'
+        rcases no_unique_nondivisor_prime n q' p hn h3 hv' hp hpM (by omega) hpnq' with
+          ⟨r, hr, hrM, hrne, _, hrnq'⟩
+        rcases hsupp r hr hrM with rfl | rfl
+        · exact hrnq' (Nat.dvd_trans ⟨2, by omega⟩ h6)
+        · exact hrne rfl
+      -- Since 6 | q' and p | q' and gcd(6, p) = 1 (p ≥ 5 prime), 6 * p | q', contradicting q' < 6 * p
+      have hcop : Nat.gcd p 6 = 1 := by
+        rcases hp.2 (Nat.gcd p 6) (Nat.gcd_dvd_left p 6) with h1 | h2
+        · exact h1
+        · exfalso
+          have hp6 : p ∣ 6 := h2 ▸ Nat.gcd_dvd_right p 6
+          have hle := Nat.le_of_dvd (by omega) hp6
+          have : p = 5 ∨ p = 6 := by omega
+          rcases this with rfl | rfl
+          · rcases hp6 with ⟨t, ht⟩; omega
+          · rcases hp.2 2 ⟨3, by omega⟩ with h | h <;> omega
+      have h6p_dvd : 6 * p ∣ q' := by
+        rcases h6 with ⟨t, ht⟩
+        rw [ht] at hpq'
+        have hpt : p ∣ t := Nat.Coprime.dvd_of_dvd_mul_left hcop hpq'
+        rcases hpt with ⟨u, hu⟩
+        exact ⟨u, by rw [ht, hu]; rw [Nat.mul_assoc]⟩
+      have hle := Nat.le_of_dvd (by omega) h6p_dvd
+      omega
+  · intro hp13
+    refine ⟨?_, ?_⟩
+    · apply isValidPeriod_of_prefix_bound n 6 hn h3 (by omega) (by omega)
+      intro r hr hrM
+      rcases hsupp r hr hrM with rfl | rfl
+      · exact Or.inl ⟨2, by omega⟩
+      · exact Or.inr (by omega)
+    · intro q' hq'1 hq'lt hv'
+      have h6 : 6 ∣ q' := six_dvd_of_isValidPeriod n q' hn h3 hv'
+      have := Nat.le_of_dvd (by omega) h6
+      omega
+
+/-- **Theorem 9B (Complete Unconditional Resolution for All `2n - 1` Supported on `{3, 5, p}`)**:
+For EVERY `n ≥ 1` and EVERY prime `p ≥ 7`, if `3 ∣ (2n - 1)`, `5 ∣ (2n - 1)`, `p ∣ (2n - 1)`,
+and every prime factor of `2n - 1` is `3`, `5`, or `p`, then:
+  - if `p ≤ 59`, then `b(n) = 30 * p` (∈ A380328);
+  - if `p ≥ 61`, then `b(n) = 30` (∈ A380328). -/
+theorem isB_exact_of_supported_on_three_five_and_prime (n p : Nat) (hn : 1 ≤ n)
+    (hp : IsPrime p) (hp7 : 7 ≤ p)
+    (h3 : 3 ∣ (2 * n - 1)) (h5 : 5 ∣ (2 * n - 1)) (hpM : p ∣ (2 * n - 1))
+    (hsupp : ∀ r, IsPrime r → r ∣ (2 * n - 1) → r = 3 ∨ r = 5 ∨ r = p) :
+    (p ≤ 59 → IsB n (30 * p)) ∧ (61 ≤ p → IsB n 30) := by
+  constructor
+  · intro hp59
+    refine ⟨?_, ?_⟩
+    · apply isValidPeriod_of_prefix_bound n (30 * p) hn h3 (by omega) (by omega)
+      intro r hr hrM
+      left
+      rcases hsupp r hr hrM with rfl | rfl | rfl
+      · exact ⟨10 * p, by omega⟩
+      · exact ⟨6 * p, by omega⟩
+      · exact ⟨30, by omega⟩
+    · intro q' hq'1 hq'lt hv'
+      have h30 : 30 ∣ q' := thirty_dvd_of_isValidPeriod n q' hn h3 h5 hv'
+      have hq'30 : 30 ≤ q' := by rcases h30 with ⟨t, ht⟩; omega
+      have hpq' : p ∣ q' := by
+        apply Classical.byContradiction
+        intro hpnq'
+        rcases no_unique_nondivisor_prime n q' p hn h3 hv' hp hpM (by omega) hpnq' with
+          ⟨r, hr, hrM, hrne, _, hrnq'⟩
+        rcases hsupp r hr hrM with rfl | rfl | rfl
+        · exact hrnq' (Nat.dvd_trans ⟨10, by omega⟩ h30)
+        · exact hrnq' (Nat.dvd_trans ⟨6, by omega⟩ h30)
+        · exact hrne rfl
+      have hcop : Nat.gcd p 30 = 1 := by
+        rcases hp.2 (Nat.gcd p 30) (Nat.gcd_dvd_left p 30) with h1 | h2
+        · exact h1
+        · exfalso
+          have hp30 : p ∣ 30 := h2 ▸ Nat.gcd_dvd_right p 30
+          have hp235 : p ∣ 2 * (3 * 5) := hp30
+          rcases prime_dvd_mul hp hp235 with hp2 | hp15
+          · have := Nat.le_of_dvd (by omega) hp2; omega
+          · rcases prime_dvd_mul hp hp15 with hp3 | hp5
+            · have := Nat.le_of_dvd (by omega) hp3; omega
+            · have := Nat.le_of_dvd (by omega) hp5; omega
+      have h30p_dvd : 30 * p ∣ q' := by
+        rcases h30 with ⟨t, ht⟩
+        rw [ht] at hpq'
+        have hpt : p ∣ t := Nat.Coprime.dvd_of_dvd_mul_left hcop hpq'
+        rcases hpt with ⟨u, hu⟩
+        exact ⟨u, by rw [ht, hu]; rw [Nat.mul_assoc]⟩
+      have hle := Nat.le_of_dvd (by omega) h30p_dvd
+      omega
+  · intro hp61
+    refine ⟨?_, ?_⟩
+    · apply isValidPeriod_of_prefix_bound n 30 hn h3 (by omega) (by omega)
+      intro r hr hrM
+      rcases hsupp r hr hrM with rfl | rfl | rfl
+      · exact Or.inl ⟨10, by omega⟩
+      · exact Or.inl ⟨6, by omega⟩
+      · exact Or.inr (by omega)
+    · intro q' hq'1 hq'lt hv'
+      have h30 : 30 ∣ q' := thirty_dvd_of_isValidPeriod n q' hn h3 h5 hv'
+      have := Nat.le_of_dvd (by omega) h30
+      omega
+
 end OeisA380328
+
 
 #print axioms OeisA380328.T_spec
 #print axioms OeisA380328.isB_two_of_not_dvd_three
@@ -742,3 +1030,8 @@ end OeisA380328
 #print axioms OeisA380328.no_smallest_nondivisor_in_upper_half
 #print axioms OeisA380328.no_unique_nondivisor_prime
 #print axioms OeisA380328.isB_properties_of_divisibility
+#print axioms OeisA380328.six_dvd_of_isValidPeriod
+#print axioms OeisA380328.thirty_dvd_of_isValidPeriod
+#print axioms OeisA380328.no_smallest_nondivisor_in_dyadic_band
+#print axioms OeisA380328.isB_exact_of_supported_on_three_and_prime
+#print axioms OeisA380328.isB_exact_of_supported_on_three_five_and_prime
