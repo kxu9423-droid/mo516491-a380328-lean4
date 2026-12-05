@@ -3,7 +3,7 @@
 > **Prior Art & Non-Priority Notice / 非首创声明**
 >
 > **This repository does NOT claim priority or first-discovery rights (非首创声明).**
-> - **OEIS A380328** (*2-dense squarefree numbers*) was submitted by **Frank M. Jackson** (Jan 21, 2025), building on foundational theory by **Éric Saias** (1997, *Entiers à diviseurs denses 1*, J. Number Theory 62(1)) and precise asymptotics proved by **Andreas Weingartner** (2019, *Math. Comp.* 88(318), [arXiv:1705.06349](https://arxiv.org/abs/1705.06349); OEIS update Jan 23, 2025: $N(x) = c\,x/\log x + O(x/(\log x)^2)$ and $a(n) = C\,n\log(n\log n) + O(n)$), along with parity observations by **Robert Israel** (Jan 23, 2025).
+> - **OEIS A380328** (*2-dense squarefree numbers*) was submitted by **Frank M. Jackson** (Jan 21, 2025), building on foundational theory by **Éric Saias** (1997, *Entiers à diviseurs denses 1*, J. Number Theory 62(1)) and precise asymptotics proved by **Andreas Weingartner** (2019, *Math. Comp.* 88(318), [arXiv:1705.06349](https://arxiv.org/abs/1705.06349); OEIS update Jan 23, 2025): $N(x) = c x / \log x + O(x / (\log x)^2)$ and $a(n) = C n \log(n \log n) + O(n)$ (with $c \approx 0.06864$, $C = 1/c \approx 14.56$), along with parity observations by **Robert Israel** (Jan 23, 2025).
 > - This repository is an **independent Lean 4 (`4.36.0`) formalization and partial analysis** of the $T(j,n)$ / $b(n)$ periodicity conjecture posed on [MathOverflow #516491](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) (asked Oct 28, 2026 by `user600777`), presented solely as a machine-checked formal verification study.
 
 ---
@@ -14,7 +14,7 @@ Let $a(n)$ be [OEIS A380328](https://oeis.org/A380328) (2-dense squarefree numbe
 
 For $j, n \ge 1$, MathOverflow #516491 defines:
 - $T(j, n)$ as the smallest integer $k \ge 1$ such that
-  $$\gcd\!\left(j + (2n - 1)\binom{k}{2},\ (2n - 1)k\right) > 1.$$
+  $$\gcd\left(j + (2n - 1)\binom{k}{2}, (2n - 1)k\right) > 1.$$
 - $b(n)$ as the smallest integer $q \ge 1$ such that
   $$T(j, n) = T(j + q, n) \quad \text{for all } 1 \le j \le q.$$
 
