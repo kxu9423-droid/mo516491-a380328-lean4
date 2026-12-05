@@ -5,7 +5,7 @@
 > **This repository does NOT claim priority or first-discovery rights (非首创声明).**
 > - **OEIS A380328** (*2-dense squarefree numbers*) was submitted by **Frank M. Jackson** (Jan 21, 2025), building on foundational theory by **Éric Saias** (1997, *Entiers à diviseurs denses 1*, J. Number Theory 62(1)) and precise asymptotics proved by **Andreas Weingartner** (2019, *Math. Comp.* 88(318), [arXiv:1705.06349](https://arxiv.org/abs/1705.06349); OEIS update Jan 23, 2025): $N(x) = c x / \log x + O(x / (\log x)^2)$ and $a(n) = C n \log(n \log n) + O(n)$ (with $c \approx 0.06864$, $C = 1/c \approx 14.56$), along with parity observations by **Robert Israel** (Jan 23, 2025).
 > - This repository is an **independent Lean 4 (`4.36.0`) formalization and partial analysis** of the $T(j,n)$ / $b(n)$ periodicity conjecture posed on [MathOverflow #516491](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) (asked Oct 28, 2026 by `user600777`), presented solely as a machine-checked formal verification study.
-> - **AI Disclosure / AI 辅助声明**: The mathematical exploration and Lean 4 formalization in this repository were developed with AI assistance (Gemini) and independently verified by the Lean 4.36.0 kernel (0 sorry, standard axioms only). / 本仓库的数学探索与 Lean 4 形式化由 AI（Gemini 4 Neon）完成，并已通过 Lean 4.36.0 内核与 CI 独立核验（零 sorry，仅依赖标准公理）。
+> - **AI Disclosure / AI 辅助声明**: The mathematical exploration and Lean 4 formalization in this repository were developed with AI assistance (Gemini 4 Neon) and independently verified by the Lean 4.36.0 kernel (0 sorry, standard axioms only). / 本仓库的数学探索与 Lean 4 形式化由 AI（Gemini 4 Neon）完成，并已通过 Lean 4.36.0 内核与 CI 独立核验（零 sorry，仅依赖标准公理）。
 
 ---
 
