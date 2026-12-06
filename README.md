@@ -48,8 +48,14 @@ Every theorem below (in `namespace OeisA380328`) is formally verified in pure Le
 | `no_smallest_nondivisor_in_dyadic_band` | For every $k \ge 1$, the smallest non-divisor prime $p \mid (2n - 1)$ cannot satisfy $q < 2^k p < q + p$ (e.g. $p \notin (q/2, q)$ for $k=1$) | Unconditional |
 | `isB_exact_of_supported_on_three_and_prime` | Complete resolution whenever $\mathrm{supp}(2n - 1) = \{3, p\}$ ($p \ge 5$ prime): $b(n) = 6p$ if $p \le 11$, and $b(n) = 6$ if $p \ge 13$ | Unconditional (infinite family) |
 | `isB_exact_of_supported_on_three_five_and_prime` | Complete resolution whenever $\mathrm{supp}(2n - 1) = \{3, 5, p\}$ ($p \ge 7$ prime): $b(n) = 30p$ if $p \le 59$, and $b(n) = 30$ if $p \ge 61$ | Unconditional (infinite family) |
+| `affine_halving_clean` | When $3 \mid (2n - 1)$, $q$ is a valid period, and $2^k \le q$ ($k \ge 1$), proves $\gcd((3q + 2^k)/2, 2n - 1) = 1$ | Unconditional |
+| `forty_two_dvd_of_isValidPeriod` | When $3 \mid (2n - 1)$ and $7 \mid (2n - 1)$, every valid period $q$ satisfies $42 \mid q$ | Unconditional |
+| `two_hundred_ten_dvd_of_isValidPeriod` | When $3, 5, 7 \mid (2n - 1)$, every valid period $q$ satisfies $210 \mid q$ | Unconditional |
+| `isB_exact_of_supported_on_three_five_seven_and_prime` | Complete resolution whenever $\mathrm{supp}(2n - 1) = \{3, 5, 7, p\}$ ($p \ge 11$ prime): $b(n) = 210p$ if $p \le 419$, and $b(n) = 210$ if $p \ge 421$ | Unconditional (infinite family) |
+| `iterated_affine_halving_clean` | Universal iterated affine halving: for $c < 2^r$, $2^k \le q$, and $2^r \mid (cq + 2^k)$, both $(cq + 2^k)/2^r$ and $((c + 2^r)q + 2^k)/2^r$ are coprime to $2n - 1$ | Unconditional |
+| `prime_dvd_of_le_pow_two_dvd` | 2-adic valuation obstruction: if $3 \mid (2n - 1)$, $q$ is a valid period, and $2^r \mid q$ ($r \ge 1$), every prime $p \mid (2n - 1)$ with $p \le 2^r$ divides $q$ | Unconditional |
 
-*Scope note*: The general conjecture for arbitrary $3 \mid (2n - 1)$ remains open; the file settles $3 \nmid (2n - 1)$ as well as infinite 2-prime and 3-prime families ($\{3, p\}$ and $\{3, 5, p\}$), establishes forced divisibility by $6$ and $30$, dyadic band obstructions, Conjecture 2's forward direction, and a conditional reduction.
+*Scope note*: The general conjecture for arbitrary $3 \mid (2n - 1)$ remains open (in particular, for squarefree $q$ with $v_2(q) = 1$, $2^r \le 2$ does not yet reach $2q$); the file settles $3 \nmid (2n - 1)$ as well as infinite 2-, 3-, and 4-prime families ($\{3, p\}$, $\{3, 5, p\}$, and $\{3, 5, 7, p\}$), establishes forced divisibility by $6$, $30$, $42$, and $210$, iterated affine halving and 2-adic valuation obstructions, Conjecture 2's forward direction, and a conditional reduction.
 
 ---
 
@@ -80,6 +86,14 @@ Running `lean OeisA380328.lean` (Lean `4.36.0`) exits with code `0`, zero warnin
 'OeisA380328.no_smallest_nondivisor_in_dyadic_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isB_exact_of_supported_on_three_and_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isB_exact_of_supported_on_three_five_and_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.affine_halving_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.forty_two_dvd_of_isValidPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.two_hundred_ten_dvd_of_isValidPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isB_exact_of_supported_on_three_five_seven_and_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.iterated_affine_halving_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.prime_dvd_of_le_pow_two_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ---
