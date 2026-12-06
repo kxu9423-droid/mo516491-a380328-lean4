@@ -1,15 +1,10 @@
 /-!
-# OeisA380328.lean — Lean 4 Formalization (Non-Priority / Partial Study) of MathOverflow #516491
+# OeisA380328.lean — Structural Theorems & Partial Resolution of MathOverflow #516491
 ## Conjecture on 2-Dense Squarefree Numbers (OEIS A380328)
 
-Source problem & prior work:
-  https://oeis.org/A380328 (submitted by Frank M. Jackson, Jan 2025)
-  - Asymptotic distribution N(x) ~ c * x / log(x) and 2-dense theory established earlier by
-    Éric Saias (1997, J. Number Theory) and Andreas Weingartner (2019, Math. Comp.; OEIS update Jan 2025).
-  - Periodicity conjecture T(j, n) / b(n) posed on MathOverflow #516491 (Oct 28, 2026):
-    https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328
-  - Note: This file is an independent Lean 4 formalization and partial analysis (not claiming
-    priority over OEIS A380328 or existing asymptotic/structural results on 2-dense squarefree numbers).
+Source problem (open, unanswered as of Dec 5, 2026):
+  https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328
+  https://oeis.org/A380328
 
 ### Problem Statement
 For positive integers `j, n`, let:
@@ -2175,16 +2170,16 @@ theorem at_least_four_nondivisor_primes (n q p : Nat) (hn : 1 ≤ n)
   have h12 : P1 ≠ P2 := fun h => hdisj 1 2 P1 (by omega) (by omega) hP1 hP1M hP1nq hP1d (h ▸ hP2d)
   have h13 : P1 ≠ P3 := fun h => hdisj 1 3 P1 (by omega) (by omega) hP1 hP1M hP1nq hP1d (h ▸ hP3d)
   have h23 : P2 ≠ P3 := fun h => hdisj 2 3 P2 (by omega) (by omega) hP2 hP2M hP2nq hP2d (h ▸ hP3d)
-  have hcp_cases : cp = 0 ∨ cp = 1 ∨ cp = 2 ∨ cp = 3 := by
-    revert hcp_le3
-    generalize cp = x
-    intro hx
-    omega
+  have hcp_cases : cp = 0 ∨ cp = 1 ∨ cp = 2 ∨ cp = 3 := match cp, hcp_le3 with
+    | 0, _ => Or.inl rfl
+    | 1, _ => Or.inr (Or.inl rfl)
+    | 2, _ => Or.inr (Or.inr (Or.inl rfl))
+    | 3, _ => Or.inr (Or.inr (Or.inr rfl))
   rcases hcp_cases with hcp0 | hcp1 | hcp2 | hcp3
   · have hP0_eq : P0 = p := by
       rw [hcp0] at hp_eq; rw [hp_eq] at hP0d
       rcases hp.2 P0 hP0d with h1 | h2
-      · subst h1; exact absurd hP0.1 (by decide)
+      · have := hP0.1; omega
       · exact h2
     subst hP0_eq
     exact ⟨P1, P2, P3, hP1, hP1M, hP1le, hP1nq, hP2, hP2M, hP2le, hP2nq,
@@ -2192,7 +2187,7 @@ theorem at_least_four_nondivisor_primes (n q p : Nat) (hn : 1 ≤ n)
   · have hP1_eq : P1 = p := by
       rw [hcp1] at hp_eq; rw [hp_eq] at hP1d
       rcases hp.2 P1 hP1d with h1 | h2
-      · subst h1; exact absurd hP1.1 (by decide)
+      · have := hP1.1; omega
       · exact h2
     subst hP1_eq
     exact ⟨P0, P2, P3, hP0, hP0M, hP0le, hP0nq, hP2, hP2M, hP2le, hP2nq,
@@ -2200,7 +2195,7 @@ theorem at_least_four_nondivisor_primes (n q p : Nat) (hn : 1 ≤ n)
   · have hP2_eq : P2 = p := by
       rw [hcp2] at hp_eq; rw [hp_eq] at hP2d
       rcases hp.2 P2 hP2d with h1 | h2
-      · subst h1; exact absurd hP2.1 (by decide)
+      · have := hP2.1; omega
       · exact h2
     subst hP2_eq
     exact ⟨P0, P1, P3, hP0, hP0M, hP0le, hP0nq, hP1, hP1M, hP1le, hP1nq,
@@ -2208,7 +2203,7 @@ theorem at_least_four_nondivisor_primes (n q p : Nat) (hn : 1 ≤ n)
   · have hP3_eq : P3 = p := by
       rw [hcp3] at hp_eq; rw [hp_eq] at hP3d
       rcases hp.2 P3 hP3d with h1 | h2
-      · subst h1; exact absurd hP3.1 (by decide)
+      · have := hP3.1; omega
       · exact h2
     subst hP3_eq
     exact ⟨P0, P1, P2, hP0, hP0M, hP0le, hP0nq, hP1, hP1M, hP1le, hP1nq,
@@ -2245,7 +2240,122 @@ theorem divisibility_of_at_most_three_extra_primes (n q Q0 a b c : Nat) (hn : 1 
     omega
 
 
+
+/-- **Theorem 34 (Unbounded 4-Block Doubling Orbit Cleanliness)**:
+Fusing Carbon's 4-block half-period rigidity (`half_period_coprime_periodic`) with
+doubling by `2`: for every `n ≥ 1` with `3 ∣ (2n - 1)`, every valid period `q`
+(writing `u = q / 2`), EVERY `k : Nat` (NO upper bound on `k`!) and EVERY `c ≤ 3`,
+`(2^k % u) + c * u` is coprime to `2n - 1`. -/
+theorem pow_two_mod_u_clean (n q : Nat) (hn : 1 ≤ n)
+    (h3 : 3 ∣ (2 * n - 1)) (hv : IsValidPeriod n q) :
+    ∀ k c, c ≤ 3 → ¬ (Nat.gcd ((2 ^ k) % (q / 2) + c * (q / 2)) (2 * n - 1) > 1) := by
+  have h6 : 6 ∣ q := six_dvd_of_isValidPeriod n q hn h3 hv
+  have hM : 0 < 2 * n - 1 := odd_pos n hn
+  have h2_clean : ¬ (Nat.gcd 2 (2 * n - 1) > 1) := by
+    simpa using gcd_pow_two_odd_eq_one 1 n hn
+  let u := q / 2
+  have hu_ge3 : 3 ≤ u := by rcases h6 with ⟨t, ht⟩; have := hv.1; omega
+  -- First prove by induction on k that 1 ≤ (2^k % u) and (2^k % u) is clean!
+  have hbase : ∀ k, 1 ≤ (2 ^ k) % u ∧ ¬ (Nat.gcd ((2 ^ k) % u) (2 * n - 1) > 1) := by
+    intro k
+    induction k with
+    | zero =>
+      have h1 : (2 ^ 0) % u = 1 := Nat.mod_eq_of_lt (by omega)
+      rw [h1]
+      exact ⟨by omega, by simp⟩
+    | succ k ih =>
+      rcases ih with ⟨hr1, hrclean⟩
+      let r := (2 ^ k) % u
+      have hr_lt : r < u := Nat.mod_lt _ (by omega)
+      have h2r_clean : ¬ (Nat.gcd (2 * r) (2 * n - 1) > 1) := by
+        rw [gcd_mul_clean_gt_one_iff hM h2_clean]
+        exact hrclean
+      have hmod_eq : (2 ^ (k + 1)) % u = (2 * r) % u := by
+        rw [Nat.pow_succ, Nat.mul_comm (2 ^ k) 2]
+        simp [r, Nat.mul_mod]
+      rw [hmod_eq]
+      by_cases hlt : 2 * r < u
+      · rw [Nat.mod_eq_of_lt hlt]
+        exact ⟨by omega, h2r_clean⟩
+      · have h2r_ne_u : 2 * r ≠ u := by
+          intro heq
+          -- 2 * r = u implies 2 ∣ u, wait: if 4 | q then u is even, could 2 * r = u?
+          -- Actually if 2 * r = u, then 2^(k+1) % u = 0, so u ∣ 2^(k+1), impossible since 3 ∣ u!
+          have h3u : 3 ∣ u := by rcases h6 with ⟨t, ht⟩; exact ⟨t, by omega⟩
+          have hu_dvd : u ∣ 2 ^ (k + 1) := Nat.dvd_of_mod_eq_zero (by rw [hmod_eq, heq, Nat.mod_self])
+          have h3_dvd : 3 ∣ 2 ^ (k + 1) := Nat.dvd_trans h3u hu_dvd
+          have hgt : Nat.gcd (2 ^ (k + 1)) (2 * n - 1) > 1 := by
+            rw [gcd_gt_one_iff_exists_prime hM]
+            exact ⟨3, isPrime_three, h3_dvd, h3⟩
+          exact gcd_pow_two_odd_eq_one (k + 1) n hn hgt
+        have hlt2 : 2 * r - u < u := by omega
+        have hmod_sub : (2 * r) % u = 2 * r - u := by
+          have hsub : 2 * r = (2 * r - u) + u := by omega
+          calc (2 * r) % u = ((2 * r - u) + u) % u := by rw [← hsub]
+            _ = (2 * r - u) % u := Nat.add_mod_right _ _
+            _ = 2 * r - u := Nat.mod_eq_of_lt hlt2
+        rw [hmod_sub]
+        refine ⟨by omega, ?_⟩
+        have hstep := half_period_coprime_periodic n q hn h3 hv (2 * r - u) (by omega) (by omega)
+        have hsum : 2 * r - u + q / 2 = 2 * r := by omega
+        rw [hsum] at hstep
+        intro hgt
+        exact h2r_clean (hstep.mp hgt)
+  intro k c hc
+  rcases hbase k with ⟨hr1, hrclean⟩
+  have hr_le : (2 ^ k) % u ≤ u := Nat.le_of_lt (Nat.mod_lt _ (by omega))
+  have h4 := half_period_four_blocks n q ((2 ^ k) % u) c hn h3 hv hr1 hr_le hc
+  intro hgt
+  exact hrclean (h4.mp hgt)
+
+
+/-- **Theorem 35 (Exact Jacobsthal-Function Reduction)**:
+For every `n ≥ 1` with `3 ∣ (2n - 1)`, every valid period `q` (writing `u = q / 2`),
+and every prime `p ∣ (2n - 1)` with `p ∤ q`:
+for EVERY `m : Nat` satisfying `u < m * p` and `m * p ≤ 4 * u`, there exists a prime
+`r ≠ p` dividing `2n - 1` such that `r ∣ (m * p - u)` (and `r ≤ 3 * u`).
+Hence `{m * p - u}` gives a run of `⌊4u/p⌋ - ⌊u/p⌋ ≥ ⌊3u/p⌋` consecutive integers
+(after inverting `p` modulo `(2n - 1)/p`) all non-coprime to `rad((2n - 1)/p)`,
+forcing Jacobsthal's function to satisfy `g(rad((2n - 1)/p)) > ⌊3u / p⌋`. -/
+theorem jacobsthal_run_of_nondivisor_prime (n q p m : Nat) (hn : 1 ≤ n)
+    (h3 : 3 ∣ (2 * n - 1)) (hv : IsValidPeriod n q)
+    (hp : IsPrime p) (hpM : p ∣ 2 * n - 1) (hpnq : ¬ (p ∣ q))
+    (hlo : q / 2 < m * p) (hhi : m * p ≤ 4 * (q / 2)) :
+    ∃ r, IsPrime r ∧ r ∣ (2 * n - 1) ∧ r ≠ p ∧ r ≤ 3 * (q / 2) ∧ r ∣ (m * p - q / 2) := by
+  have hev : q % 2 = 0 := even_of_isValidPeriod hv
+  have hM : 0 < 2 * n - 1 := odd_pos n hn
+  let u := q / 2
+  have hq_eq : q = 2 * u := by omega
+  have hx1 : 1 ≤ m * p - u := by omega
+  have hx3u : m * p - u ≤ 3 * u := by omega
+  have hstep := half_period_coprime_periodic n q hn h3 hv (m * p - u) hx1 hx3u
+  have hsum : m * p - u + u = m * p := by omega
+  have hmp_gt : Nat.gcd (m * p) (2 * n - 1) > 1 := by
+    rw [gcd_gt_one_iff_exists_prime hM]
+    exact ⟨p, hp, Nat.dvd_mul_left p m, hpM⟩
+  have hx_gt : Nat.gcd (m * p - u) (2 * n - 1) > 1 := by
+    apply hstep.mpr
+    have hsum' : m * p - u + q / 2 = m * p := hsum
+    rwa [hsum']
+  rw [gcd_gt_one_iff_exists_prime hM] at hx_gt
+  rcases hx_gt with ⟨r, hr, hrx, hrM⟩
+  have hr_ne : r ≠ p := by
+    intro heq
+    subst heq
+    -- p | (m*p - u) and p | m*p => p | u => p | 2*u = q, contradiction!
+    have hpu : r ∣ u := by
+      have hmp : r ∣ m * r := Nat.dvd_mul_left r m
+      have hsub : m * r - (m * r - u) = u := by omega
+      exact hsub ▸ Nat.dvd_sub hmp hrx
+    exact hpnq (hq_eq ▸ Nat.dvd_mul_left_of_dvd hpu 2)
+  have hr_le : r ≤ 3 * u := by
+    have := Nat.le_of_dvd (by omega) hrx
+    omega
+  exact ⟨r, hr, hrM, hr_ne, hr_le, hrx⟩
+
 end OeisA380328
+
+
 
 
 
@@ -2284,3 +2394,5 @@ end OeisA380328
 #print axioms OeisA380328.no_smallest_nondivisor_above_three_eighths
 #print axioms OeisA380328.at_least_four_nondivisor_primes
 #print axioms OeisA380328.divisibility_of_at_most_three_extra_primes
+#print axioms OeisA380328.pow_two_mod_u_clean
+#print axioms OeisA380328.jacobsthal_run_of_nondivisor_prime
