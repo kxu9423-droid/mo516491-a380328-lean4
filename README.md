@@ -31,7 +31,7 @@ For $j, n \ge 1$, MathOverflow #516491 defines:
 
 ## Formalized Results (`OeisA380328.lean`)
 
-All **44 core theorems** below (in `namespace OeisA380328`) are formally verified in pure Lean 4 (zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`):
+All **58 core theorems** below (in `namespace OeisA380328`) are formally verified in pure Lean 4 (zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`):
 
 | Theorem (`OeisA380328.*`) | Formal Statement Summary | Status |
 | :--- | :--- | :--- |
@@ -79,14 +79,28 @@ All **44 core theorems** below (in `namespace OeisA380328`) are formally verifie
 | `omega_totient_bound_of_nondivisor_prime` | **Section 14**: Combines Theorem 35 and Theorem 41 to prove $(\lfloor 4u/p \rfloor - \lfloor u/p \rfloor)\Phi(L) < 2^{|L|} N(L)$, giving an unconditional lower bound on $\omega(2n - 1)$ | Unconditional |
 | `inCleanClosure_imp_clean` | **Section 15**: Defines the completely $M$-free inductive closure `InCleanClosure u` and proves every element in `InCleanClosure (q / 2)` is clean ($\gcd(a, 2n - 1) = 1$) | Unconditional |
 | `divisibility_of_full_clean_closure` | **Section 15**: Proves that if `InCleanClosure (q / 2)` covers all of $(\mathbb{Z}/(q/2)\mathbb{Z})^\times$, then all 3 conjectures of MO #516491 follow unconditionally | Unconditional ($M$-free reduction) |
+| `inCleanClosure_mul_of_le_eight` | **Section 15**: Breaks the $4u$ truncation barrier, proving all $s \le 8$ satisfy unbounded modular multiplication closure in `InCleanClosure u` | Unconditional |
+| `isStabilizer_mul` / `isStabilizer_inv` | **Section 16**: Establishes via the pigeonhole principle that `IsStabilizer u` is a multiplicative subgroup of $(\mathbb{Z}/u\mathbb{Z})^\times$ | Unconditional |
+| `isStabilizer_of_coset_bound` | **Section 16**: Master stabilizer bootstrap machine: coset-covering bound forces membership in `IsStabilizer u` | Unconditional |
+| `isStabilizer_of_le_eight` | **Section 16**: All $s \le 8$ in `InCleanClosure u` enter `IsStabilizer u` | Unconditional |
+| `inCleanClosure_escapes_of_witness` | **Section 16**: Purely constructive universal proper-subgroup escape theorem (`[propext, Quot.sound]` only) | Unconditional (constructive) |
+| `inCleanClosure_ne_quadratic_kernel` | **Section 16**: $r^2 \le 4u$ quadratic subgroup annihilation theorem (breaks index-2 traps) | Unconditional |
+| `isStabilizer_of_five_and_le_ten` | **Section 16**: Second-stage stabilizer cascade: $5 \in A$ boosts the stabilizer threshold to $s \le 10$ | Unconditional |
+| `least_nonmem_subgroup_sq_le_four_mul_prime` | **Section 16**: Schur's elementary least non-element bound for any proper subgroup of $\mathbb{F}_p^\times$ | Unconditional |
+| `inCleanClosure_ne_quadratic_kernel_of_prime` | **Section 16**: Unconditional annihilation of all quadratic subgroups for all primes $p \ge 5$ | Unconditional |
+| `composite_schur_coprime_obstruction` | **Section 16**: Composite Schur coprime-shift obstruction for any proper subgroup of $(\mathbb{Z}/u\mathbb{Z})^\times$ | Unconditional |
+| `inCleanClosure_ne_quadratic_kernel_of_prime_pow` | **Section 16**: Unconditional annihilation of all quadratic subgroups for all prime powers $p^k$ ($p \ge 5$) | Unconditional |
+| `inCleanClosure_ne_quadratic_kernel_of_factor_jacobsthal` | **Section 16**: Grand fusion of Jacobsthal sieve + clean closure for composite quadratic subgroup annihilation | Unconditional |
+| `inCleanClosure_full_of_prime` | **Section 16**: Purely constructive complete resolution of `InCleanClosure p` = $(\mathbb{Z}/p\mathbb{Z})^\times$ for **all primes $p$** using only Rule A ($c = 1$) (`[propext, Quot.sound]` only) | Unconditional (all primes) |
+| `inCleanClosure_least_missing_shift_not_coprime` | **Section 16**: Universal non-subgroup composite shift obstruction for `InCleanClosure u` | Unconditional |
 
-*Scope note*: The general conjecture for arbitrary $3 \mid (2n - 1)$ with 4 or more unforced prime factors remains **open**. These **44 machine-checked theorems** settle $3 \nmid (2n - 1)$, establish $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, prove $[1, 4u]$ four-block half-period rigidity, prove primorial divisibility up to $19\# = 9699690 \mid q$, tighten the smallest non-divisor prime bound to $p < q/4$ ($p < u/2$) with Lyndon minimality $(2^k p)\bmod u \ge p$, prove at least 4 non-divisor primes and resolve all $\le 3$-prime extensions outside any forced prefix $Q_0 \mid q$, prove a pure-integer Jacobsthal sieve upper bound yielding an unconditional $\omega(2n - 1)$ lower bound, and establish the complete $M$-free clean semigroup closure reduction `InCleanClosure (q / 2)`.
+*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 4 or more unforced prime factors remains **open**. These **58 machine-checked theorems** settle $3 \nmid (2n - 1)$, establish $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, prove $[1, 4u]$ four-block half-period rigidity, prove primorial divisibility up to $19\# = 9699690 \mid q$, tighten the smallest non-divisor prime bound to $p < q/4$ ($p < u/2$) with Lyndon minimality $(2^k p)\bmod u \ge p$, prove at least 4 non-divisor primes and resolve all $\le 3$-prime extensions outside any forced prefix $Q_0 \mid q$, prove a pure-integer Jacobsthal sieve upper bound yielding an unconditional $\omega(2n - 1)$ lower bound, establish the complete $M$-free clean semigroup closure reduction `InCleanClosure (q / 2)` with stabilizer subgroup bootstrapping ($s \le 8$, and $s \le 10$ when $5 \in A$), annihilate all quadratic subgroups for primes, prime powers, and Jacobsthal-bounded composites, and unconditionally resolve `InCleanClosure p` = $(\mathbb{Z}/p\mathbb{Z})^\times$ for **all primes $p$** constructively.
 
 ---
 
 ## Open Frontier & Explored Obstructions
 
-> **Machine-Checked vs. Open Frontier Notice**: Everything in the table above (Theorems 1–44) is unconditionally verified in Lean 4.36.0. The items below summarize **theoretical and experimental exploration boundaries** beyond the current Lean 4 formalization—the main MathOverflow #516491 conjecture for $\ge 4$ unforced prime factors remains **open**.
+> **Machine-Checked vs. Open Frontier Notice**: Everything in the table above (Theorems 1–58) is unconditionally verified in Lean 4.36.0. The items below summarize **theoretical and experimental exploration boundaries** beyond the current Lean 4 formalization—the main MathOverflow #516491 conjecture for composite $u = q/2$ with $\ge 4$ unforced prime factors remains **open**.
 
 1. **Double Phase-Transition Phenomenon (Experimental, all odd $u \le 300$)**:
    - **First phase transition ($[1, 1.5u] \to [1, 2u]$)**: Non-subgroup truncated-closure traps drop from $145$ down to **$0$** across all odd $u \le 300$.
@@ -98,7 +112,7 @@ All **44 core theorems** below (in `namespace OeisA380328`) are formally verifie
 
 3. **Jacobsthal Reduction Boundary & Frontier Analytic/Polynomial Tools**:
    - By `jacobsthal_run_of_nondivisor_prime` and `omega_totient_bound_of_nondivisor_prime`, any non-divisor prime $p \mid (2n - 1)$ forces $g(M') > \lfloor 3u/p \rfloor$ ($M' = \text{rad}((2n - 1)/p)$). Combining this with Kanold/Iwaniec upper bounds ($g(M') \ll (\omega(M') \log \omega(M'))^2$) closes the sparse regime $\omega(M') \ll \sqrt{u/p} / \log u$, leaving the intermediate regime $\sqrt{u/p}/\log u \ll \omega(M') < \pi(3u)$.
-   - For the **proper-subgroup stage** of `InCleanClosure u`, polynomial-method bounds of Hanson–Petridis–Stepanov ([arXiv:2602.20919v2](https://arxiv.org/abs/2602.20919)) lower the escape threshold to $\sqrt{|G|} + 1$, complementing Pólya–Vinogradov least non-residue bounds ([arXiv:2404.08380v2](https://arxiv.org/abs/2404.08380)). Ruling out non-subgroup truncated closure on $[1, 2u]$ remains the key open bridge to a full unconditional proof via Theorem 44.
+   - For the **proper-subgroup stage** of `InCleanClosure u`, polynomial-method bounds of Hanson–Petridis–Stepanov ([arXiv:2602.20919v2](https://arxiv.org/abs/2602.20919)) lower the escape threshold to $\sqrt{|G|} + 1$, complementing Pólya–Vinogradov least non-residue bounds ([arXiv:2404.08380v2](https://arxiv.org/abs/2404.08380)). While `InCleanClosure p` is now **completely resolved for all primes $p$** (Theorem 57) and quadratic subgroups are eliminated for primes, prime powers, and Jacobsthal-bounded composites (Theorems 50, 53, 55, 56), ruling out non-subgroup truncated closure and higher-index subgroup traps for general composite $u$ remains the key open bridge to a full unconditional proof via Theorem 44.
 
 ---
 
@@ -164,6 +178,23 @@ Running `lean OeisA380328.lean` (Lean `4.36.0`) exits with code `0`, zero warnin
 'OeisA380328.omega_totient_bound_of_nondivisor_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.inCleanClosure_imp_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.divisibility_of_full_clean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_mul_of_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isStabilizer_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isStabilizer_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isStabilizer_of_coset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isStabilizer_of_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_escapes_of_witness' depends on axioms: [propext, Quot.sound]
+'OeisA380328.inCleanClosure_ne_quadratic_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isStabilizer_of_five_and_le_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.least_nonmem_subgroup_sq_le_four_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_ne_quadratic_kernel_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.composite_schur_coprime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_ne_quadratic_kernel_of_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_ne_quadratic_kernel_of_factor_jacobsthal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime' depends on axioms: [propext, Quot.sound]
+'OeisA380328.inCleanClosure_least_missing_shift_not_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ---
