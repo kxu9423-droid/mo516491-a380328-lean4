@@ -54,8 +54,22 @@ Every theorem below (in `namespace OeisA380328`) is formally verified in pure Le
 | `isB_exact_of_supported_on_three_five_seven_and_prime` | Complete resolution whenever $\mathrm{supp}(2n - 1) = \{3, 5, 7, p\}$ ($p \ge 11$ prime): $b(n) = 210p$ if $p \le 419$, and $b(n) = 210$ if $p \ge 421$ | Unconditional (infinite family) |
 | `iterated_affine_halving_clean` | Universal iterated affine halving: for $c < 2^r$, $2^k \le q$, and $2^r \mid (cq + 2^k)$, both $(cq + 2^k)/2^r$ and $((c + 2^r)q + 2^k)/2^r$ are coprime to $2n - 1$ | Unconditional |
 | `prime_dvd_of_le_pow_two_dvd` | 2-adic valuation obstruction: if $3 \mid (2n - 1)$, $q$ is a valid period, and $2^r \mid q$ ($r \ge 1$), every prime $p \mid (2n - 1)$ with $p \le 2^r$ divides $q$ | Unconditional |
+| `prime_dvd_of_affine_cover` | Master affine-covering criterion: if every residue $a \in \{1,\dots,p-1\}$ is covered by $a + 2^k \equiv 0$ or $3a + 2^k \equiv 0 \pmod p$ ($2^k \le q$), then $p \mid q$ | Unconditional |
+| `primorial_11_dvd` | Unconditional primorial divisibility $11\# = 2310 \mid q$ whenever $3, 5, 7, 11 \mid (2n - 1)$ | Unconditional |
+| `primorial_13_dvd` | Unconditional primorial divisibility $13\# = 30030 \mid q$ whenever $3, \dots, 13 \mid (2n - 1)$ | Unconditional |
+| `primorial_17_dvd` | Unconditional primorial divisibility $17\# = 510510 \mid q$ whenever $3, \dots, 17 \mid (2n - 1)$ | Unconditional |
+| `primorial_19_dvd` | Unconditional primorial divisibility $19\# = 9699690 \mid q$ whenever $3, \dots, 19 \mid (2n - 1)$ | Unconditional |
+| `isB_exact_of_forced_prefix_and_prime` | Generic forced-prefix + 1-prime resolution: if $P \mid q$ for all valid $q$ and $\mathrm{supp}(2n - 1) \subseteq \mathrm{supp}(P) \cup \{p\}$, then $b(n) = Pp$ ($p \le 2P$) or $b(n) = P$ ($p > 2P$) | Unconditional |
+| `isValidPeriod_div_two_of_four_dvd` | 2-adic period halving: if $3 \mid (2n - 1)$ and $4 \mid q$ for valid $q$, then $q / 2$ is also a valid period | Unconditional |
+| `four_not_dvd_isB` | For all $n \ge 1$, $4 \nmid b(n)$ and $b(n) \equiv 2 \pmod 4$ | Unconditional |
+| `isValidPeriod_div_clean_odd` | Clean odd-divisor period compression: if $d \mid q$ is odd with $\gcd(d, 2n - 1) = 1$, then $q / d$ is also a valid period | Unconditional |
+| `isB_prime_dvd_two_or_odd_part` | For all $n \ge 1$, every prime $p \mid b(n)$ satisfies $p = 2$ or $p \mid (2n - 1)$ | Unconditional |
+| `half_period_coprime_periodic` | Global four-block half-period rigidity: writing $u = q/2$, $\gcd(x, 2n - 1) > 1 \iff \gcd(x + u, 2n - 1) > 1$ for all $1 \le x \le 3u$ | Unconditional |
+| `no_smallest_nondivisor_above_three_eighths` | The smallest prime $p \mid (2n - 1)$ with $p \le 2q$ and $p \nmid q$ must satisfy $8p < 3q$ ($p < 3q/8$) | Unconditional |
+| `at_least_four_nondivisor_primes` | If any prime $p \mid (2n - 1)$ with $p \le 2q$ does not divide $q$, there must exist at least 4 distinct such primes in $[1, 2q]$ | Unconditional |
+| `divisibility_of_at_most_three_extra_primes` | For any forced divisor $Q_0 \mid q$, if $2n - 1$ has at most 3 prime factors outside $Q_0$, then every prime $p \mid (2n - 1)$ with $p \le 2q$ divides $q$ (resolving all 3 conjectures via `isB_properties_of_divisibility` + squarefree/divisibility structure) | Unconditional (3-prime extensions) |
 
-*Scope note*: The general conjecture for arbitrary $3 \mid (2n - 1)$ remains open (in particular, for squarefree $q$ with $v_2(q) = 1$, $2^r \le 2$ does not yet reach $2q$); the file settles $3 \nmid (2n - 1)$ as well as infinite 2-, 3-, and 4-prime families ($\{3, p\}$, $\{3, 5, p\}$, and $\{3, 5, 7, p\}$), establishes forced divisibility by $6$, $30$, $42$, and $210$, iterated affine halving and 2-adic valuation obstructions, Conjecture 2's forward direction, and a conditional reduction.
+*Scope note*: The general conjecture for arbitrary $3 \mid (2n - 1)$ with 4 or more unforced prime factors remains open; the file settles $3 \nmid (2n - 1)$, establishes unconditional $b(n) \equiv 2 \pmod 4$ and prime-support containment $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, proves primorial divisibility up to $19\# = 9699690 \mid q$, establishes the $p < 3q/8$ bound and the 4 non-divisor primes theorem, and resolves all extensions with at most 3 prime factors outside any forced prefix $Q_0 \mid q$.
 
 ---
 
@@ -94,6 +108,20 @@ Running `lean OeisA380328.lean` (Lean `4.36.0`) exits with code `0`, zero warnin
  Quot.sound]
 'OeisA380328.iterated_affine_halving_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.prime_dvd_of_le_pow_two_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.prime_dvd_of_affine_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.primorial_11_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.primorial_13_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.primorial_17_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.primorial_19_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isB_exact_of_forced_prefix_and_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isValidPeriod_div_two_of_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.four_not_dvd_isB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isValidPeriod_div_clean_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isB_prime_dvd_two_or_odd_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.half_period_coprime_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.no_smallest_nondivisor_above_three_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.at_least_four_nondivisor_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_at_most_three_extra_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ---
