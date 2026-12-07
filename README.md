@@ -31,7 +31,7 @@ For $j, n \ge 1$, MathOverflow #516491 defines:
 
 ## Formalized Results (`OeisA380328.lean`)
 
-All **58 core theorems** below (in `namespace OeisA380328`) are formally verified in pure Lean 4 (zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`):
+All **72 core theorems** below (in `namespace OeisA380328`) are formally verified in pure Lean 4 (zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`):
 
 | Theorem (`OeisA380328.*`) | Formal Statement Summary | Status |
 | :--- | :--- | :--- |
@@ -93,14 +93,28 @@ All **58 core theorems** below (in `namespace OeisA380328`) are formally verifie
 | `inCleanClosure_ne_quadratic_kernel_of_factor_jacobsthal` | **Section 16**: Grand fusion of Jacobsthal sieve + clean closure for composite quadratic subgroup annihilation | Unconditional |
 | `inCleanClosure_full_of_prime` | **Section 16**: Purely constructive complete resolution of `InCleanClosure p` = $(\mathbb{Z}/p\mathbb{Z})^\times$ for **all primes $p$** using only Rule A ($c = 1$) (`[propext, Quot.sound]` only) | Unconditional (all primes) |
 | `inCleanClosure_least_missing_shift_not_coprime` | **Section 16**: Universal non-subgroup composite shift obstruction for `InCleanClosure u` | Unconditional |
+| `inCleanClosure_least_missing_is_prime` | **Section 16**: Purely constructive proof that the least missing unit in `InCleanClosure u` is prime (`[propext, Quot.sound]` only) | Unconditional (constructive) |
+| `divisibility_of_prime_half_period` | **Section 16**: End-to-end divisibility resolution for prime half-periods $q/2 = p$ via clean closure | Unconditional (all primes) |
+| `isStabilizer_universal_two_odd` | **Section 17**: Universal $\{2, t\}$ stabilizer bootstrap theorem for any odd $t \ge 3$ | Unconditional |
+| `isStabilizer_of_three_and_le_twelve` | **Section 17**: Corollary: $3 \in A$ boosts the stabilizer threshold to $s \le 12$ | Unconditional |
+| `isStabilizer_of_seven_and_le_nine` | **Section 17**: Corollary: $7 \in A$ boosts the stabilizer threshold to $s \le 9$ | Unconditional |
+| `exists_mesh_stabilizer_compress` | **Section 17**: Purely constructive arbitrary-mesh stabilizer compression lemma (`[propext, Quot.sound]` only) | Unconditional (constructive) |
+| `inCleanClosure_full_of_prime_sq` | **Section 18**: First infinite composite family — multi-block shift collisions ($c \in \{1,2,3\}$) prove $\mathrm{InCleanClosure}(p^2) = (\mathbb{Z}/p^2\mathbb{Z})^\times$ for **all odd primes $p \ge 3$** | Unconditional (all $p^2$) |
+| `divisibility_of_prime_sq_half_period` | **Section 18**: End-to-end divisibility resolution for prime-square half-periods $q = 2p^2$ ($p \ge 3$) | Unconditional (all $p^2$) |
+| `inCleanClosure_three_mul_prime_obstruction` | **Section 19**: Exact 2-adic shift injection & stabilizer $\{4,5,7\}$ sieve for $u = 3p$, eliminating $k \in \{1,3,5,7,9\}$ and locking any hypothetical counterexample to $p \ge 439{,}040,\; r \ge 40{,}320,\; k \ge 11$ odd, $13{,}440 \mid a_1$, $r^2 + 3r \ge 81p$ | Unconditional |
+| `inCleanClosure_full_of_three_mul_prime_lt` | **Section 19**: Purely algebraic resolution (zero brute-force enumeration) of $\mathrm{InCleanClosure}(3p) = (\mathbb{Z}/3p\mathbb{Z})^\times$ for all primes $5 \le p < 439{,}040$ (36,000+ moduli) | Unconditional ($3p$, $p < 439{,}040$) |
+| `divisibility_of_three_mul_prime_half_period_lt` | **Section 19**: End-to-end divisibility resolution for semiprime half-periods $q = 6p$ ($5 \le p < 439{,}040$) | Unconditional ($6p$, $p < 439{,}040$) |
+| `inCleanClosure_of_le_eight_odd` | **Section 20**: Purely constructive universal small-element closure: all $1 \le a \le 8$ with $\gcd(a,u)=1$ belong to `InCleanClosure u` for every odd $u \ge 9$ (`[propext, Quot.sound]` only) | Unconditional (constructive) |
+| `inCleanClosure_semiprime_two_adic_obstruction` | **Section 20**: General odd semiprime $u = q_0 p$ ($3 \le q_0 < p$) 2-adic obstruction: $9q_0^2 p \le r^2 + q_0 r$, odd $k \ge 1$, $3q_0 k - 1 \le 2^v$, $q_0 \cdot 2^v \mid a_1$ | Unconditional |
+| `inCleanClosure_full_of_five_mul_prime_lt` | **Section 20**: Instantiation to $u = 5p$ via stabilizer $3$ sieve and $k \in \{1,3\}$ elimination: purely algebraic resolution for all primes $7 \le p < 28{,}416$ | Unconditional ($5p$, $p < 28{,}416$) |
 
-*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 4 or more unforced prime factors remains **open**. These **58 machine-checked theorems** settle $3 \nmid (2n - 1)$, establish $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, prove $[1, 4u]$ four-block half-period rigidity, prove primorial divisibility up to $19\# = 9699690 \mid q$, tighten the smallest non-divisor prime bound to $p < q/4$ ($p < u/2$) with Lyndon minimality $(2^k p)\bmod u \ge p$, prove at least 4 non-divisor primes and resolve all $\le 3$-prime extensions outside any forced prefix $Q_0 \mid q$, prove a pure-integer Jacobsthal sieve upper bound yielding an unconditional $\omega(2n - 1)$ lower bound, establish the complete $M$-free clean semigroup closure reduction `InCleanClosure (q / 2)` with stabilizer subgroup bootstrapping ($s \le 8$, and $s \le 10$ when $5 \in A$), annihilate all quadratic subgroups for primes, prime powers, and Jacobsthal-bounded composites, and unconditionally resolve `InCleanClosure p` = $(\mathbb{Z}/p\mathbb{Z})^\times$ for **all primes $p$** constructively.
+*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 4 or more unforced prime factors remains **open**. These **72 machine-checked theorems** settle $3 \nmid (2n - 1)$, establish $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, prove $[1, 4u]$ four-block half-period rigidity, prove primorial divisibility up to $19\# = 9699690 \mid q$, tighten the smallest non-divisor prime bound to $p < q/4$ ($p < u/2$) with Lyndon minimality $(2^k p)\bmod u \ge p$, prove at least 4 non-divisor primes and resolve all $\le 3$-prime extensions outside any forced prefix $Q_0 \mid q$, prove a pure-integer Jacobsthal sieve upper bound yielding an unconditional $\omega(2n - 1)$ lower bound, establish the complete $M$-free clean semigroup closure reduction `InCleanClosure (q / 2)` with universal $\{2, t\}$ stabilizer subgroup bootstrapping and arbitrary-mesh compression, unconditionally resolve **all primes $u = p$** constructively and **all odd prime squares $u = p^2$**, and algebraically resolve $u = 3p$ for all $5 \le p < 439{,}040$ and $u = 5p$ for all $7 \le p < 28{,}416$.
 
 ---
 
 ## Open Frontier & Explored Obstructions
 
-> **Machine-Checked vs. Open Frontier Notice**: Everything in the table above (Theorems 1–58) is unconditionally verified in Lean 4.36.0. The items below summarize **theoretical and experimental exploration boundaries** beyond the current Lean 4 formalization—the main MathOverflow #516491 conjecture for composite $u = q/2$ with $\ge 4$ unforced prime factors remains **open**.
+> **Machine-Checked vs. Open Frontier Notice**: Everything in the table above (Theorems 1–72) is unconditionally verified in Lean 4.36.0. The items below summarize **theoretical and experimental exploration boundaries** beyond the current Lean 4 formalization—the main MathOverflow #516491 conjecture for general composite $u = q/2$ with $\ge 4$ unforced prime factors remains **open**.
 
 1. **Double Phase-Transition Phenomenon (Experimental, all odd $u \le 300$)**:
    - **First phase transition ($[1, 1.5u] \to [1, 2u]$)**: Non-subgroup truncated-closure traps drop from $145$ down to **$0$** across all odd $u \le 300$.
@@ -195,6 +209,20 @@ Running `lean OeisA380328.lean` (Lean `4.36.0`) exits with code `0`, zero warnin
  Quot.sound]
 'OeisA380328.inCleanClosure_full_of_prime' depends on axioms: [propext, Quot.sound]
 'OeisA380328.inCleanClosure_least_missing_shift_not_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_least_missing_is_prime' depends on axioms: [propext, Quot.sound]
+'OeisA380328.divisibility_of_prime_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isStabilizer_universal_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isStabilizer_of_three_and_le_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.isStabilizer_of_seven_and_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.exists_mesh_stabilizer_compress' depends on axioms: [propext, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_prime_sq_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_three_mul_prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_three_mul_prime_half_period_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_of_le_eight_odd' depends on axioms: [propext, Quot.sound]
+'OeisA380328.inCleanClosure_semiprime_two_adic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_five_mul_prime_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ---
