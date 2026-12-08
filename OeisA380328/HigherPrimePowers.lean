@@ -1,4 +1,4 @@
-import OeisA380328.LinearLiftCascade
+import OeisA380328.SmoothClosure
 
 namespace OeisA380328
 

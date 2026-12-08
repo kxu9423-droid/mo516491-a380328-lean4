@@ -110,23 +110,27 @@ Organized as a modular pure-Lean 4 Lake project (`lakefile.toml`, `lean-toolchai
 | `inCleanClosure_ne_proper_subgroup_of_semiprime` / `inCleanClosure_ne_proper_subgroup_of_three_mul_prime` | **`SubgroupAndPrimeCube`**: Proper-subgroup annihilation for odd semiprimes $u = q_0 p$ and complete proper-subgroup annihilation for **all $u = 3p$ ($p \ge 5$)** | Unconditional |
 | `inCleanClosure_full_of_prime_cube` / `divisibility_of_prime_cube_half_period` | **`SubgroupAndPrimeCube`**: Unconditional full clean-closure & half-period divisibility resolution for **all odd prime cubes $u = p^3$ ($p \ge 3$)** | Unconditional (all $p^3$) |
 | `inCleanClosure_of_r_smooth` / `not_r_smooth_of_least_missing_shift` | **`SmoothClosure`**: Universal $r$-smooth multi-step closure engine and non-smoothness obstruction for shifts $r + cu$ ($c \in \{1,2,3\}$) | Unconditional |
-| `inCleanClosure_three_mul_prime_smooth_cascade` / `inCleanClosure_full_of_three_mul_prime_lt_billion` | **`SmoothClosure`**: Billion-scale smooth cascade resolving $\mathrm{InCleanClosure}(3p) = (\mathbb{Z}/3p\mathbb{Z})^\times$ for all primes $5 \le p < 1{,}459{,}377{,}920$ | Unconditional ($3p$, $p < 1.459\times 10^9$) |
-| `inCleanClosure_three_mul_prime_all_prime_powers_dvd` / `inCleanClosure_three_mul_prime_all_small_primes_dvd` | **`PrimePowerCascade`**: Universal asymptotic prime-power and small-prime divisibility laws for $u = 3p$ | Unconditional |
-| `inCleanClosure_three_mul_prime_linear_lift_dvd` / `inCleanClosure_three_mul_prime_k_ge_241` | **`LinearLiftCascade`**: Linear-scale prime-power divisibility law and uniform elimination of all odd $k \le 239$ for $u = 3p$ ($k \ge 241$) | Unconditional |
+| `inCleanClosure_three_mul_prime_smooth_cascade` / `inCleanClosure_full_of_three_mul_prime_lt_billion` | **`SmoothClosure`**: Smooth cascade framework on `InCleanClosure (3 * p)` | Unconditional |
 | `inCleanClosure_prime_pow_obstruction` | **`HigherPrimePowers`**: General prime-power obstruction framework for $u = p^m$ | Unconditional |
 | `inCleanClosure_full_of_prime_pow_four` / `divisibility_of_prime_pow_four_half_period` | **`HigherPrimePowers`**: Unconditional full clean-closure & half-period divisibility resolution for **all odd prime fourth powers $u = p^4$ ($p \ge 3$)** | Unconditional (all $p^4$) |
 | `inCleanClosure_full_of_prime_pow_five` / `divisibility_of_prime_pow_five_half_period` | **`HigherPrimePowers`**: Unconditional full clean-closure & half-period divisibility resolution for **all odd prime fifth powers $u = p^5$ ($p \ge 3$)** | Unconditional (all $p^5$) |
 | `inCleanClosure_full_of_prime_pow_exp_bound` / `divisibility_of_prime_pow_exp_bound_half_period` | **`ArbitraryPrimePowers`**: Universal all-exponent resolution for odd prime powers $u = p^m$ with $4 p^{m-1} \le 9 \cdot 2^{p-1}$ | Unconditional (exp bound) |
 | `inCleanClosure_full_of_prime_pow_six` / `divisibility_of_prime_pow_six_half_period` | **`ArbitraryPrimePowers`**: Complete unconditional resolution for **all odd prime sixth powers $u = p^6$ ($p \ge 3$)** | Unconditional (all $p^6$) |
 | `exists_counterexample_of_not_full_clean_closure` / `divisibility_iff_full_clean_closure` | **`ExactEquivalence`**: Explicit counterexample construction and exact iff equivalence: MO #516491 Divisibility Property at $q = 2u \iff$ full `InCleanClosure u` | Unconditional (exact iff) |
+| `inCleanClosure_full_of_three_mul_prime_of_large_stabilizer` / `inCleanClosure_full_of_three_mul_safe_prime` | **`SafePrimeSemiprimes`**: Index-$\le 2$ stabilizer collapse and complete unconditional resolution for **all safe-prime semiprimes $u = 3p$ ($p = 2q + 1$)** | Unconditional (all safe-prime $3p$) |
+| `inCleanClosure_full_of_three_mul_prime_of_index_le_three` / `_of_small_coset_generator` / `_of_half_cosets_small` / `_of_klein_four` | **`IndexThreeCollapse`** & **`AnalyticBridge`**: Index-$\le 3$ stabilizer collapse, small coset-generator / half-coset / Klein-four collapse for $u = 3p$ | Unconditional |
+| `spectral_coset_mixing_mod_p` / `inCleanClosure_full_of_three_mul_prime_of_spectral_mixing` | **`SpectralCosetMixing`**: Pure `Int` spectral coset-mixing bound mod $p$ and collapse of $u = 3p$ under spectral mixing | Unconditional |
+| `burgess_prime_collision_bound` / `burgess_fourth_moment_coset_mixing` / `inCleanClosure_full_of_three_mul_prime_of_burgess_fourth_moment` | **`BurgessFourthMoment`**: Pure-integer Burgess prime collision bound, fourth-moment coset mixing, and $u = 3p$ collapse | Unconditional |
+| `fp_homog_linear_nontrivial_sol` / `poly_hasse_root_multiplicity_bound` / `stepanov_auxiliary_poly_root_bound` | **`StepanovPoly`**: Finite-field homogeneous linear solver, Hasse derivative root-multiplicity bound, and Stepanov auxiliary polynomial root bound | Unconditional |
+| `stepanov_weil_power_residue_bound` / `stepanov_weil_hyperelliptic_bound` | **`StepanovWeil`**: Pure-algebraic Stepanov–Weil power-residue and hyperelliptic curve point-count bounds (zero algebraic geometry, zero Mathlib) | Unconditional |
 
-*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 4 or more unforced prime factors remains **open**. These **96 verified declarations (Theorems 1–96)** settle $3 \nmid (2n - 1)$, establish $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, prove $[1, 4u]$ four-block half-period rigidity, prove primorial divisibility up to $19\# = 9699690 \mid q$, tighten the smallest non-divisor prime bound to $p < q/4$ ($p < u/2$) with Lyndon minimality $(2^k p)\bmod u \ge p$, prove at least 4 non-divisor primes and resolve all $\le 3$-prime extensions outside any forced prefix $Q_0 \mid q$, prove a pure-integer Jacobsthal sieve upper bound yielding an unconditional $\omega(2n - 1)$ lower bound, establish the exact iff equivalence between MO #516491 divisibility and `InCleanClosure (q / 2)`, unconditionally resolve **all odd prime powers $u = p^m$ for $m \in \{1, 2, 3, 4, 5, 6\}$** (and all $m$ satisfying $4p^{m-1} \le 9\cdot 2^{p-1}$), annihilate proper subgroups for all $u = 3p$, and algebraically resolve $u = 3p$ for all $5 \le p < 1{,}459{,}377{,}920$ (with $k \ge 241$ unconditionally) and $u = 5p$ for all $7 \le p < 28{,}416$.
+*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 4 or more unforced prime factors remains **open**. This modular Lake formalization (18 submodules + root [OeisA380328.lean](file:///E:/store/apples/mo516491-a380328-lean4/OeisA380328.lean) with 40 focused `#print axioms` checks) settles $3 \nmid (2n - 1)$, establishes $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, proves $[1, 4u]$ four-block half-period rigidity, establishes the exact iff equivalence between MO #516491 divisibility and `InCleanClosure (q / 2)`, unconditionally resolves **all odd prime powers $u = p^m$ for $m \in \{1, 2, 3, 4, 5, 6\}$** (and all $m$ satisfying $4p^{m-1} \le 9\cdot 2^{p-1}$), annihilates proper subgroups for all $u = 3p$, resolves **all safe-prime semiprimes $u = 3(2q+1)$** and index-$\le 3$ / Klein-four cases, and formalizes pure-integer Burgess fourth-moment coset mixing and Stepanov–Weil bounds.
 
 ---
 
 ## Open Frontier & Explored Obstructions
 
-> **Machine-Checked vs. Open Frontier Notice**: Everything in the table above (Theorems 1–96) is unconditionally verified in Lean 4.36.0. The items below summarize **theoretical and experimental exploration boundaries** beyond the current Lean 4 formalization—the main MathOverflow #516491 conjecture for general composite $u = q/2$ with $\ge 4$ unforced prime factors remains **open**.
+> **Machine-Checked vs. Open Frontier Notice**: Everything in the table above is unconditionally verified in Lean 4.36.0. The items below summarize **theoretical and experimental exploration boundaries** beyond the current Lean 4 formalization—the main MathOverflow #516491 conjecture for general composite $u = q/2$ with $\ge 4$ unforced prime factors remains **open**.
 
 1. **Double Phase-Transition Phenomenon (Experimental, all odd $u \le 300$)**:
    - **First phase transition ($[1, 1.5u] \to [1, 2u]$)**: Non-subgroup truncated-closure traps drop from $145$ down to **$0$** across all odd $u \le 300$.
@@ -161,111 +165,57 @@ Running `lake build` (Lean `4.36.0`) exits with code `0`, zero warnings, and pri
 'OeisA380328.isValidPeriod_iff_coprime_of_dvd_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isB_4n_sub_2_imp_sqfree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isB_4n_sub_2_imp_2dense' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.no_smallest_nondivisor_in_upper_half' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.no_unique_nondivisor_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isB_properties_of_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.six_dvd_of_isValidPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.thirty_dvd_of_isValidPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.no_smallest_nondivisor_in_dyadic_band' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isB_exact_of_supported_on_three_and_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isB_exact_of_supported_on_three_five_and_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.affine_halving_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.forty_two_dvd_of_isValidPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.two_hundred_ten_dvd_of_isValidPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isB_exact_of_supported_on_three_five_seven_and_prime' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OeisA380328.iterated_affine_halving_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.prime_dvd_of_le_pow_two_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.prime_dvd_of_affine_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.primorial_11_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.primorial_13_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.primorial_17_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.primorial_19_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isB_exact_of_forced_prefix_and_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isValidPeriod_div_two_of_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.four_not_dvd_isB' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isValidPeriod_div_clean_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isB_prime_dvd_two_or_odd_part' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.half_period_coprime_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.no_smallest_nondivisor_above_three_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.at_least_four_nondivisor_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_at_most_three_extra_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.pow_two_mod_u_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.jacobsthal_run_of_nondivisor_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.no_smallest_nondivisor_in_half_dyadic_band' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.no_smallest_nondivisor_above_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.shift_of_multiple_not_smooth_of_smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.pow_two_mul_mod_u_ge_smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.no_smallest_nondivisor_in_third_to_half_of_four_dvd' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OeisA380328.jacobsthal_ap_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.omega_totient_bound_of_nondivisor_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_imp_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_full_clean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_mul_of_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.exists_counterexample_of_not_full_clean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_iff_full_clean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_least_missing_is_prime' depends on axioms: [propext, Quot.sound]
+'OeisA380328.inCleanClosure_of_r_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isStabilizer_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isStabilizer_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isStabilizer_of_coset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.isStabilizer_of_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_escapes_of_witness' depends on axioms: [propext, Quot.sound]
-'OeisA380328.inCleanClosure_ne_quadratic_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isStabilizer_of_five_and_le_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.least_nonmem_subgroup_sq_le_four_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_ne_quadratic_kernel_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.composite_schur_coprime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_ne_quadratic_kernel_of_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_ne_quadratic_kernel_of_factor_jacobsthal' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OeisA380328.inCleanClosure_full_of_prime' depends on axioms: [propext, Quot.sound]
-'OeisA380328.inCleanClosure_least_missing_shift_not_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_least_missing_is_prime' depends on axioms: [propext, Quot.sound]
-'OeisA380328.divisibility_of_prime_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isStabilizer_universal_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isStabilizer_of_three_and_le_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.isStabilizer_of_seven_and_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.exists_mesh_stabilizer_compress' depends on axioms: [propext, Quot.sound]
-'OeisA380328.inCleanClosure_full_of_prime_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_prime_sq_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_three_mul_prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_full_of_three_mul_prime_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_three_mul_prime_half_period_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_of_le_eight_odd' depends on axioms: [propext, Quot.sound]
-'OeisA380328.inCleanClosure_semiprime_two_adic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_full_of_five_mul_prime_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_ne_proper_subgroup_of_semiprime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.inCleanClosure_ne_proper_subgroup_of_three_mul_prime' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime' depends on axioms: [propext, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.inCleanClosure_full_of_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_prime_cube_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_of_r_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.not_r_smooth_of_least_missing_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_three_mul_prime_smooth_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_full_of_three_mul_prime_lt_billion' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OeisA380328.inCleanClosure_three_mul_prime_all_prime_powers_dvd' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OeisA380328.inCleanClosure_three_mul_prime_all_small_primes_dvd' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OeisA380328.inCleanClosure_three_mul_prime_linear_lift_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_three_mul_prime_k_ge_241' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_prime_pow_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.inCleanClosure_full_of_prime_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_prime_pow_four_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.inCleanClosure_full_of_prime_pow_five' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_prime_pow_five_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.inCleanClosure_full_of_prime_pow_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_prime_pow_exp_bound_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.inCleanClosure_full_of_prime_pow_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_of_prime_pow_six_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.exists_counterexample_of_not_full_clean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OeisA380328.divisibility_iff_full_clean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime_pow_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_of_large_stabilizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_safe_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_of_index_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_of_small_coset_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_of_half_cosets_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_of_klein_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.spectral_coset_mixing_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_of_spectral_mixing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.burgess_prime_collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.burgess_fourth_moment_coset_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_of_burgess_fourth_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.fp_homog_linear_nontrivial_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.poly_hasse_root_multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.stepanov_auxiliary_poly_root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.stepanov_weil_power_residue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.stepanov_weil_hyperelliptic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ---
