@@ -29,9 +29,9 @@ For $j, n \ge 1$, MathOverflow #516491 defines:
 
 ---
 
-## Formalized Results (`OeisA380328.lean`)
+## Formalized Results (`OeisA380328.lean` & `OeisA380328/*.lean`)
 
-All **72 core theorems** below (in `namespace OeisA380328`) are formally verified in pure Lean 4 (zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`):
+Organized as a modular pure-Lean 4 Lake project (`lakefile.toml`, `lean-toolchain`), all **96 verified declarations (Theorems 1–96)** below (in `namespace OeisA380328`) are formally verified in pure Lean 4 (zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`):
 
 | Theorem (`OeisA380328.*`) | Formal Statement Summary | Status |
 | :--- | :--- | :--- |
@@ -107,14 +107,26 @@ All **72 core theorems** below (in `namespace OeisA380328`) are formally verifie
 | `inCleanClosure_of_le_eight_odd` | **Section 20**: Purely constructive universal small-element closure: all $1 \le a \le 8$ with $\gcd(a,u)=1$ belong to `InCleanClosure u` for every odd $u \ge 9$ (`[propext, Quot.sound]` only) | Unconditional (constructive) |
 | `inCleanClosure_semiprime_two_adic_obstruction` | **Section 20**: General odd semiprime $u = q_0 p$ ($3 \le q_0 < p$) 2-adic obstruction: $9q_0^2 p \le r^2 + q_0 r$, odd $k \ge 1$, $3q_0 k - 1 \le 2^v$, $q_0 \cdot 2^v \mid a_1$ | Unconditional |
 | `inCleanClosure_full_of_five_mul_prime_lt` | **Section 20**: Instantiation to $u = 5p$ via stabilizer $3$ sieve and $k \in \{1,3\}$ elimination: purely algebraic resolution for all primes $7 \le p < 28{,}416$ | Unconditional ($5p$, $p < 28{,}416$) |
+| `inCleanClosure_ne_proper_subgroup_of_semiprime` / `inCleanClosure_ne_proper_subgroup_of_three_mul_prime` | **`SubgroupAndPrimeCube`**: Proper-subgroup annihilation for odd semiprimes $u = q_0 p$ and complete proper-subgroup annihilation for **all $u = 3p$ ($p \ge 5$)** | Unconditional |
+| `inCleanClosure_full_of_prime_cube` / `divisibility_of_prime_cube_half_period` | **`SubgroupAndPrimeCube`**: Unconditional full clean-closure & half-period divisibility resolution for **all odd prime cubes $u = p^3$ ($p \ge 3$)** | Unconditional (all $p^3$) |
+| `inCleanClosure_of_r_smooth` / `not_r_smooth_of_least_missing_shift` | **`SmoothClosure`**: Universal $r$-smooth multi-step closure engine and non-smoothness obstruction for shifts $r + cu$ ($c \in \{1,2,3\}$) | Unconditional |
+| `inCleanClosure_three_mul_prime_smooth_cascade` / `inCleanClosure_full_of_three_mul_prime_lt_billion` | **`SmoothClosure`**: Billion-scale smooth cascade resolving $\mathrm{InCleanClosure}(3p) = (\mathbb{Z}/3p\mathbb{Z})^\times$ for all primes $5 \le p < 1{,}459{,}377{,}920$ | Unconditional ($3p$, $p < 1.459\times 10^9$) |
+| `inCleanClosure_three_mul_prime_all_prime_powers_dvd` / `inCleanClosure_three_mul_prime_all_small_primes_dvd` | **`PrimePowerCascade`**: Universal asymptotic prime-power and small-prime divisibility laws for $u = 3p$ | Unconditional |
+| `inCleanClosure_three_mul_prime_linear_lift_dvd` / `inCleanClosure_three_mul_prime_k_ge_241` | **`LinearLiftCascade`**: Linear-scale prime-power divisibility law and uniform elimination of all odd $k \le 239$ for $u = 3p$ ($k \ge 241$) | Unconditional |
+| `inCleanClosure_prime_pow_obstruction` | **`HigherPrimePowers`**: General prime-power obstruction framework for $u = p^m$ | Unconditional |
+| `inCleanClosure_full_of_prime_pow_four` / `divisibility_of_prime_pow_four_half_period` | **`HigherPrimePowers`**: Unconditional full clean-closure & half-period divisibility resolution for **all odd prime fourth powers $u = p^4$ ($p \ge 3$)** | Unconditional (all $p^4$) |
+| `inCleanClosure_full_of_prime_pow_five` / `divisibility_of_prime_pow_five_half_period` | **`HigherPrimePowers`**: Unconditional full clean-closure & half-period divisibility resolution for **all odd prime fifth powers $u = p^5$ ($p \ge 3$)** | Unconditional (all $p^5$) |
+| `inCleanClosure_full_of_prime_pow_exp_bound` / `divisibility_of_prime_pow_exp_bound_half_period` | **`ArbitraryPrimePowers`**: Universal all-exponent resolution for odd prime powers $u = p^m$ with $4 p^{m-1} \le 9 \cdot 2^{p-1}$ | Unconditional (exp bound) |
+| `inCleanClosure_full_of_prime_pow_six` / `divisibility_of_prime_pow_six_half_period` | **`ArbitraryPrimePowers`**: Complete unconditional resolution for **all odd prime sixth powers $u = p^6$ ($p \ge 3$)** | Unconditional (all $p^6$) |
+| `exists_counterexample_of_not_full_clean_closure` / `divisibility_iff_full_clean_closure` | **`ExactEquivalence`**: Explicit counterexample construction and exact iff equivalence: MO #516491 Divisibility Property at $q = 2u \iff$ full `InCleanClosure u` | Unconditional (exact iff) |
 
-*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 4 or more unforced prime factors remains **open**. These **72 machine-checked theorems** settle $3 \nmid (2n - 1)$, establish $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, prove $[1, 4u]$ four-block half-period rigidity, prove primorial divisibility up to $19\# = 9699690 \mid q$, tighten the smallest non-divisor prime bound to $p < q/4$ ($p < u/2$) with Lyndon minimality $(2^k p)\bmod u \ge p$, prove at least 4 non-divisor primes and resolve all $\le 3$-prime extensions outside any forced prefix $Q_0 \mid q$, prove a pure-integer Jacobsthal sieve upper bound yielding an unconditional $\omega(2n - 1)$ lower bound, establish the complete $M$-free clean semigroup closure reduction `InCleanClosure (q / 2)` with universal $\{2, t\}$ stabilizer subgroup bootstrapping and arbitrary-mesh compression, unconditionally resolve **all primes $u = p$** constructively and **all odd prime squares $u = p^2$**, and algebraically resolve $u = 3p$ for all $5 \le p < 439{,}040$ and $u = 5p$ for all $7 \le p < 28{,}416$.
+*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 4 or more unforced prime factors remains **open**. These **96 verified declarations (Theorems 1–96)** settle $3 \nmid (2n - 1)$, establish $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, prove $[1, 4u]$ four-block half-period rigidity, prove primorial divisibility up to $19\# = 9699690 \mid q$, tighten the smallest non-divisor prime bound to $p < q/4$ ($p < u/2$) with Lyndon minimality $(2^k p)\bmod u \ge p$, prove at least 4 non-divisor primes and resolve all $\le 3$-prime extensions outside any forced prefix $Q_0 \mid q$, prove a pure-integer Jacobsthal sieve upper bound yielding an unconditional $\omega(2n - 1)$ lower bound, establish the exact iff equivalence between MO #516491 divisibility and `InCleanClosure (q / 2)`, unconditionally resolve **all odd prime powers $u = p^m$ for $m \in \{1, 2, 3, 4, 5, 6\}$** (and all $m$ satisfying $4p^{m-1} \le 9\cdot 2^{p-1}$), annihilate proper subgroups for all $u = 3p$, and algebraically resolve $u = 3p$ for all $5 \le p < 1{,}459{,}377{,}920$ (with $k \ge 241$ unconditionally) and $u = 5p$ for all $7 \le p < 28{,}416$.
 
 ---
 
 ## Open Frontier & Explored Obstructions
 
-> **Machine-Checked vs. Open Frontier Notice**: Everything in the table above (Theorems 1–72) is unconditionally verified in Lean 4.36.0. The items below summarize **theoretical and experimental exploration boundaries** beyond the current Lean 4 formalization—the main MathOverflow #516491 conjecture for general composite $u = q/2$ with $\ge 4$ unforced prime factors remains **open**.
+> **Machine-Checked vs. Open Frontier Notice**: Everything in the table above (Theorems 1–96) is unconditionally verified in Lean 4.36.0. The items below summarize **theoretical and experimental exploration boundaries** beyond the current Lean 4 formalization—the main MathOverflow #516491 conjecture for general composite $u = q/2$ with $\ge 4$ unforced prime factors remains **open**.
 
 1. **Double Phase-Transition Phenomenon (Experimental, all odd $u \le 300$)**:
    - **First phase transition ($[1, 1.5u] \to [1, 2u]$)**: Non-subgroup truncated-closure traps drop from $145$ down to **$0$** across all odd $u \le 300$.
@@ -141,7 +153,7 @@ All **72 core theorems** below (in `namespace OeisA380328`) are formally verifie
 
 ## Axiom Audit
 
-Running `lean OeisA380328.lean` (Lean `4.36.0`) exits with code `0`, zero warnings, and prints:
+Running `lake build` (Lean `4.36.0`) exits with code `0`, zero warnings, and prints:
 
 ```text
 'OeisA380328.T_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -223,6 +235,37 @@ Running `lean OeisA380328.lean` (Lean `4.36.0`) exits with code `0`, zero warnin
 'OeisA380328.inCleanClosure_of_le_eight_odd' depends on axioms: [propext, Quot.sound]
 'OeisA380328.inCleanClosure_semiprime_two_adic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.inCleanClosure_full_of_five_mul_prime_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_ne_proper_subgroup_of_semiprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_ne_proper_subgroup_of_three_mul_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_prime_cube_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_of_r_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.not_r_smooth_of_least_missing_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_three_mul_prime_smooth_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_lt_billion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_three_mul_prime_all_prime_powers_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_three_mul_prime_all_small_primes_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.inCleanClosure_three_mul_prime_linear_lift_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_three_mul_prime_k_ge_241' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_prime_pow_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_prime_pow_four_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime_pow_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_prime_pow_five_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime_pow_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_prime_pow_exp_bound_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_prime_pow_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_prime_pow_six_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.exists_counterexample_of_not_full_clean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_iff_full_clean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ---
@@ -232,7 +275,7 @@ Running `lean OeisA380328.lean` (Lean `4.36.0`) exits with code `0`, zero warnin
 Install [Lean 4](https://lean-lang.org/lean4/doc/setup.html) via `elan`, then run:
 
 ```bash
-lean OeisA380328.lean
+lake build
 ```
 
 Or run the CI audit script:

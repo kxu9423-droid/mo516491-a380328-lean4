@@ -3,11 +3,11 @@ set -euo pipefail
 
 echo "Lean version: $(lean --version)"
 
-OUT=$(lean OeisA380328.lean 2>&1)
+OUT=$(lake build 2>&1)
 echo "$OUT"
 
 if echo "$OUT" | grep -qE "sorryAx|Lean\.ofReduceBool|warning:|error:"; then
-  echo "AUDIT FAILED: Forbidden axiom, warning, or error detected in OeisA380328.lean"
+  echo "AUDIT FAILED: Forbidden axiom, warning, or error detected in Lake build"
   exit 1
 fi
 
