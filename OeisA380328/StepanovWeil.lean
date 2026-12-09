@@ -213,7 +213,7 @@ private theorem nat_pow_add_mod_prime {p : Nat} (hp : IsPrime p) (a b : Nat) :
   omega
 
 /-- Fermat's Little Theorem in `ℤ`: `x^p ≡ x (mod p)` for every `x : Int`. -/
-private theorem fermat_little_int {p : Nat} (hp : IsPrime p) (x : Int) :
+theorem fermat_little_int {p : Nat} (hp : IsPrime p) (x : Int) :
     (x ^ p) % (p : Int) = x % (p : Int) := by
   have hp2 := hp.1
   have hnat : ∀ n : Nat, (n ^ p) % p = n % p := by
@@ -304,7 +304,7 @@ private theorem polyEvalInt_eq_of_zero_above {D1 D2 : Nat} (hle : D1 ≤ D2) {a 
     · have : D1 = k + 1 := by omega
       subst this; rfl
 
-private theorem polyMul_zero_above {Da Db : Nat} {a b : Nat → Int}
+theorem polyMul_zero_above {Da Db : Nat} {a b : Nat → Int}
     (ha : ∀ i, Da < i → a i = 0) (hb : ∀ j, Db < j → b j = 0) :
     ∀ i, Da + Db < i → polyMul a b i = 0 := by
   intro i hi
@@ -314,7 +314,7 @@ private theorem polyMul_zero_above {Da Db : Nat} {a b : Nat → Int}
     · rw [ha j hja, Int.zero_mul]
     · rw [hb (i - j) (by omega), Int.mul_zero]), sumInt_const]; simp
 
-private theorem polyMul_lead {Da Db : Nat} {a b : Nat → Int}
+theorem polyMul_lead {Da Db : Nat} {a b : Nat → Int}
     (ha : ∀ i, Da < i → a i = 0) (hb : ∀ j, Db < j → b j = 0) :
     polyMul a b (Da + Db) = a Da * b Db := by
   dsimp only [polyMul]
@@ -331,7 +331,7 @@ private theorem polyMul_lead {Da Db : Nat} {a b : Nat → Int}
         · rw [hb (Da + Db - j) (by omega), Int.mul_zero]), sumInt_const]; simp
   rw [hrest, Int.zero_add]
 
-private theorem polyEvalInt_mul {Da Db : Nat} {a b : Nat → Int}
+theorem polyEvalInt_mul {Da Db : Nat} {a b : Nat → Int}
     (ha : ∀ i, Da < i → a i = 0) (hb : ∀ j, Db < j → b j = 0) (x : Int) :
     polyEvalInt (Da + Db) (polyMul a b) x = polyEvalInt Da a x * polyEvalInt Db b x := by
   dsimp only [polyEvalInt, polyMul]
@@ -408,7 +408,7 @@ private theorem polyEvalInt_mul {Da Db : Nat} {a b : Nat → Int}
     exact hgo (Db + 1)
   exact hshift
 
-private theorem polyPow_zero_above {s : Nat} {g : Nat → Int} (hg : ∀ i, s < i → g i = 0) :
+theorem polyPow_zero_above {s : Nat} {g : Nat → Int} (hg : ∀ i, s < i → g i = 0) :
     ∀ n i, n * s < i → polyPow g n i = 0 := by
   intro n
   induction n with
@@ -417,7 +417,7 @@ private theorem polyPow_zero_above {s : Nat} {g : Nat → Int} (hg : ∀ i, s < 
     intro i hi
     exact polyMul_zero_above (Da := m * s) (Db := s) ih hg i (by rw [Nat.succ_mul] at hi; exact hi)
 
-private theorem polyPow_lead {s : Nat} {g : Nat → Int} (hg : ∀ i, s < i → g i = 0) :
+theorem polyPow_lead {s : Nat} {g : Nat → Int} (hg : ∀ i, s < i → g i = 0) :
     ∀ n, polyPow g n (n * s) = g s ^ n := by
   intro n
   induction n with
@@ -426,7 +426,7 @@ private theorem polyPow_lead {s : Nat} {g : Nat → Int} (hg : ∀ i, s < i → 
     have hmul : (m + 1) * s = m * s + s := by rw [Nat.succ_mul]
     rw [hmul, polyPow, polyMul_lead (polyPow_zero_above hg m) hg, ih, Int.pow_succ]
 
-private theorem polyEvalInt_pow {s : Nat} {g : Nat → Int} (hg : ∀ i, s < i → g i = 0) (x : Int) :
+theorem polyEvalInt_pow {s : Nat} {g : Nat → Int} (hg : ∀ i, s < i → g i = 0) (x : Int) :
     ∀ n, polyEvalInt (n * s) (polyPow g n) x = (polyEvalInt s g x) ^ n := by
   intro n
   induction n with

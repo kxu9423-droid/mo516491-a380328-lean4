@@ -16,6 +16,12 @@ import OeisA380328.SpectralCosetMixing
 import OeisA380328.BurgessFourthMoment
 import OeisA380328.StepanovPoly
 import OeisA380328.StepanovWeil
+import OeisA380328.BurgessWeilClosure
+import OeisA380328.GeneralIndexBurgess
+import OeisA380328.ThreePrimeUnconditional
+import OeisA380328.UniversalCascade
+import OeisA380328.GeneralSemiprimeUnconditional
+import OeisA380328.OddSemiprimeComplete
 
 /-!
 # OeisA380328.lean — Pruned Core Formalization of MathOverflow #516491
@@ -43,11 +49,13 @@ below (superseded finite thresholds, early primorial stepping stones, and thin w
 - Prime powers `u = p, p^2, p^3, p^4, p^5, p^6` (`p ≥ 3` prime)
 - Universal all-exponent prime-power theorem: ALL `(p, m)` with `4 * p^(m-1) ≤ 9 * 2^(p-1)`
   via self-contained Kummer–Legendre central binomial absorption (`inCleanClosure_full_of_prime_pow_exp_bound`)
-- Semiprimes `u = 3 * p`: index-`≤ 2` stabilizer collapse (`inCleanClosure_full_of_three_mul_prime_of_large_stabilizer`)
-  and ALL safe-prime semiprimes `p = 2*q + 1` (`inCleanClosure_full_of_three_mul_safe_prime`).
+- Semiprimes `u = 3 * p`: **100% UNCONDITIONAL COMPLETE RESOLUTION** for ALL odd primes `p ≥ 3`
+  (`inCleanClosure_full_of_three_mul_prime` and `divisibility_of_three_mul_prime_half_period`) via the
+  elementary Dirichlet–3-adic Stabilizer Cascade (`stabilizer_cascade_step`, `stabilizer_cascade_to_r`),
+  plus earlier index-`≤ 2, 3`, safe-prime, and general prime-index Burgess–Stepanov–Weil milestones.
 -/
 
--- Focused Axiom Audit of the 25 Load-Bearing Core Theorems
+-- Focused Axiom Audit of the 57 Load-Bearing Core Theorems
 #print axioms OeisA380328.T_spec
 #print axioms OeisA380328.isB_two_of_not_dvd_three
 #print axioms OeisA380328.isValidPeriod_iff_coprime_of_dvd_three
@@ -88,3 +96,28 @@ below (superseded finite thresholds, early primorial stepping stones, and thin w
 #print axioms OeisA380328.stepanov_auxiliary_poly_root_bound
 #print axioms OeisA380328.stepanov_weil_power_residue_bound
 #print axioms OeisA380328.stepanov_weil_hyperelliptic_bound
+#print axioms OeisA380328.legendreInt_sum_zero
+#print axioms OeisA380328.weil_quartic_legendre_sum_bound
+#print axioms OeisA380328.burgess_fourth_moment_legendre_bound
+#print axioms OeisA380328.burgess_fourth_moment_coset_energy_d2
+#print axioms OeisA380328.stepanov_weil_general_index_bound
+#print axioms OeisA380328.prime_index_orthogonality_identity
+#print axioms OeisA380328.burgess_fourth_moment_coset_energy_prime_index
+#print axioms OeisA380328.inCleanClosure_full_of_three_mul_prime_of_prime_index_burgess
+#print axioms OeisA380328.stabilizer_cascade_step
+#print axioms OeisA380328.stabilizer_cascade_to_r
+#print axioms OeisA380328.inCleanClosure_full_of_three_mul_prime
+#print axioms OeisA380328.divisibility_of_three_mul_prime_half_period
+#print axioms OeisA380328.stabilizer_cascade_step_general
+#print axioms OeisA380328.stabilizer_cascade_to_bound_general
+#print axioms OeisA380328.inCleanClosure_full_of_cascade_and_r_bound
+#print axioms OeisA380328.inCleanClosure_full_of_semiprime_of_r_bound
+#print axioms OeisA380328.divisibility_of_semiprime_of_r_bound
+#print axioms OeisA380328.inCleanClosure_semiprime_r_gt_eight
+#print axioms OeisA380328.inCleanClosure_semiprime_r_gt_p
+#print axioms OeisA380328.inCleanClosure_full_of_semiprime_of_four_mul_lt
+#print axioms OeisA380328.divisibility_of_semiprime_of_four_mul_lt
+#print axioms OeisA380328.inCleanClosure_semiprime_r_gt_p_all
+#print axioms OeisA380328.inCleanClosure_semiprime_r_gt_four_q
+#print axioms OeisA380328.inCleanClosure_full_of_odd_semiprime
+#print axioms OeisA380328.divisibility_of_odd_semiprime

@@ -141,7 +141,7 @@ private theorem sumInt_dvd_count (q R : Nat) (hq : 1 ≤ q) :
         rw [hm1, Nat.mul_add_div (by omega : 0 < q), Nat.div_eq_of_lt hlt, Nat.add_zero]
       rw [hdiv1]; omega
 
-private theorem subgroup_inv_exists {p k : Nat} (hp : IsPrime p)
+theorem subgroup_inv_exists {p k : Nat} (hp : IsPrime p)
     (h : Nat → Nat)
     (hh_range : ∀ i, i < k → 1 ≤ h i ∧ h i < p)
     (hh_inj : ∀ i j, i < k → j < k → h i = h j → i = j)

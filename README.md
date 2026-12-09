@@ -123,8 +123,14 @@ Organized as a modular pure-Lean 4 Lake project (`lakefile.toml`, `lean-toolchai
 | `burgess_prime_collision_bound` / `burgess_fourth_moment_coset_mixing` / `inCleanClosure_full_of_three_mul_prime_of_burgess_fourth_moment` | **`BurgessFourthMoment`**: Pure-integer Burgess prime collision bound, fourth-moment coset mixing, and $u = 3p$ collapse | Unconditional |
 | `fp_homog_linear_nontrivial_sol` / `poly_hasse_root_multiplicity_bound` / `stepanov_auxiliary_poly_root_bound` | **`StepanovPoly`**: Finite-field homogeneous linear solver, Hasse derivative root-multiplicity bound, and Stepanov auxiliary polynomial root bound | Unconditional |
 | `stepanov_weil_power_residue_bound` / `stepanov_weil_hyperelliptic_bound` | **`StepanovWeil`**: Pure-algebraic Stepanov–Weil power-residue and hyperelliptic curve point-count bounds (zero algebraic geometry, zero Mathlib) | Unconditional |
+| `legendreInt_sum_zero` / `weil_quartic_legendre_sum_bound` / `burgess_fourth_moment_legendre_bound` / `burgess_fourth_moment_coset_energy_d2` | **`BurgessWeilClosure`**: Quartic Legendre sum bound, Burgess fourth-moment Legendre bound, and index-2 coset energy bound | Unconditional |
+| `stepanov_weil_general_index_bound` / `prime_index_orthogonality_identity` / `burgess_fourth_moment_coset_energy_prime_index` / `inCleanClosure_full_of_three_mul_prime_of_prime_index_burgess` | **`GeneralIndexBurgess`**: General prime-index Stepanov–Weil bound, character orthogonality identity, coset energy bound, and $u = 3p$ closure | Unconditional |
+| `stabilizer_cascade_step` / `stabilizer_cascade_to_r` / `inCleanClosure_full_of_three_mul_prime` / `divisibility_of_three_mul_prime_half_period` | **`ThreePrimeUnconditional`**: **100% unconditional complete resolution** of $\mathrm{InCleanClosure}(3p) = (\mathbb{Z}/3p\mathbb{Z})^\times$ and half-period divisibility for **all odd primes $p \ge 3$** via the elementary Dirichlet–3-adic stabilizer cascade | Unconditional (all $3p$) |
+| `stabilizer_cascade_step_general` / `stabilizer_cascade_to_bound_general` / `inCleanClosure_full_of_cascade_and_r_bound` | **`UniversalCascade`**: General stabilizer cascade machinery for arbitrary odd composite moduli | Unconditional |
+| `inCleanClosure_full_of_semiprime_of_r_bound` / `divisibility_of_semiprime_of_r_bound` / `inCleanClosure_semiprime_r_gt_eight` / `inCleanClosure_semiprime_r_gt_p` / `inCleanClosure_full_of_semiprime_of_four_mul_lt` / `divisibility_of_semiprime_of_four_mul_lt` | **`GeneralSemiprimeUnconditional`**: Unconditional semiprime $r$-bound cascade and $4q < p$ elimination | Unconditional |
+| `inCleanClosure_semiprime_r_gt_p_all` / `inCleanClosure_semiprime_r_gt_four_q` / `inCleanClosure_full_of_odd_semiprime` / `divisibility_of_odd_semiprime` | **`OddSemiprimeComplete`**: **100% unconditional complete resolution** of $\mathrm{InCleanClosure}(qp) = (\mathbb{Z}/qp\mathbb{Z})^\times$ and half-period divisibility for **all odd semiprimes $u = qp$** ($q, p \ge 3$ prime) | Unconditional (all odd $qp$) |
 
-*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 4 or more unforced prime factors remains **open**. This modular Lake formalization (18 submodules + root [OeisA380328.lean](file:///E:/store/apples/mo516491-a380328-lean4/OeisA380328.lean) with 40 focused `#print axioms` checks) settles $3 \nmid (2n - 1)$, establishes $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, proves $[1, 4u]$ four-block half-period rigidity, establishes the exact iff equivalence between MO #516491 divisibility and `InCleanClosure (q / 2)`, unconditionally resolves **all odd prime powers $u = p^m$ for $m \in \{1, 2, 3, 4, 5, 6\}$** (and all $m$ satisfying $4p^{m-1} \le 9\cdot 2^{p-1}$), annihilates proper subgroups for all $u = 3p$, resolves **all safe-prime semiprimes $u = 3(2q+1)$** and index-$\le 3$ / Klein-four cases, and formalizes pure-integer Burgess fourth-moment coset mixing and Stepanov–Weil bounds.
+*Scope note*: The general conjecture for arbitrary composite $u = q/2$ with $3 \mid (2n - 1)$ and 3 or more odd prime factors remains **open**. This modular Lake formalization (**24 submodules** + root [OeisA380328.lean](file:///E:/store/apples/mo516491-a380328-lean4/OeisA380328.lean) with 65 focused `#print axioms` checks) settles $3 \nmid (2n - 1)$, establishes $b(n) \equiv 2 \pmod 4$ and $p \mid b(n) \implies p = 2 \lor p \mid (2n - 1)$, proves $[1, 4u]$ four-block half-period rigidity, establishes the exact iff equivalence between MO #516491 divisibility and `InCleanClosure (q / 2)`, unconditionally resolves **all odd prime powers $u = p^m$ for $m \in \{1, 2, 3, 4, 5, 6\}$** (and all $m$ satisfying $4p^{m-1} \le 9\cdot 2^{p-1}$), unconditionally resolves **all $u = 3p$** and **all odd semiprimes $u = qp$**, and formalizes pure-integer Burgess fourth-moment coset mixing and Stepanov–Weil bounds.
 
 ---
 
@@ -216,6 +222,33 @@ Running `lake build` (Lean `4.36.0`) exits with code `0`, zero warnings, and pri
 'OeisA380328.stepanov_auxiliary_poly_root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.stepanov_weil_power_residue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA380328.stepanov_weil_hyperelliptic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.legendreInt_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.weil_quartic_legendre_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.burgess_fourth_moment_legendre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.burgess_fourth_moment_coset_energy_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.stepanov_weil_general_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.prime_index_orthogonality_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.burgess_fourth_moment_coset_energy_prime_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime_of_prime_index_burgess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA380328.stabilizer_cascade_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.stabilizer_cascade_to_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_three_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_three_mul_prime_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.stabilizer_cascade_step_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.stabilizer_cascade_to_bound_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_cascade_and_r_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_semiprime_of_r_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_semiprime_of_r_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_semiprime_r_gt_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_semiprime_r_gt_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_semiprime_of_four_mul_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_semiprime_of_four_mul_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_semiprime_r_gt_p_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_semiprime_r_gt_four_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.inCleanClosure_full_of_odd_semiprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA380328.divisibility_of_odd_semiprime' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ---
