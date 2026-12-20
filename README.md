@@ -4,7 +4,7 @@
 
 A self-contained **pure Lean 4.36.0** formalization (zero Mathlib, zero external imports, zero `sorry`, zero `native_decide`, zero warnings, strictly standard axioms `[propext, Classical.choice, Quot.sound]`) studying the conjecture on 2-dense squarefree numbers from [MathOverflow #516491](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) ([OEIS A380328](https://oeis.org/A380328)).
 
-> **Scope & Status Note**: For the original MO #516491 conjecture, the number of prime factors $\omega(u)$ of the odd half-period $u = b(n)/2$ is not bounded a priori. The theorems proved here establish **unconditional results for specific infinite families**—namely all odd squarefree moduli with $\omega(u) \le 3$ (zero exceptions) and prime powers $p^m$ under an explicit Kummer–Legendre bound—together with an exact `↔` equivalence reducing the divisibility property to `InCleanClosure u = (ℤ/uℤ)ˣ`, a **single-hypothesis reduction** for Route 1 ($u = 105p$, $\omega(u) = 4, \varphi(u)/u < 1/2$, $p > 420$) reducing full clean closure and divisibility unconditionally to the finite stabilizer cold-start base `HasColdStart105 p 130`, and **15 standalone formal audit modules** (`Audit/*.lean`) proving unconditional elementary, automaton, coupled-automaton, and clean-closure exclusions (including $[1, 130] \subseteq C$ for $u = 105p$). Note that `InCleanClosure` ($C$) is strictly weaker than `IsStabilizer` ($H$), so `HasColdStart105 p 130` ($[1, 130] \subseteq H$) and the general case $\omega(u) \ge 4$ remain **open**.
+> **Scope & Status Note**: For the original MO #516491 conjecture, the number of prime factors $\omega(u)$ of the odd half-period $u = b(n)/2$ is not bounded a priori. The theorems proved here establish **unconditional results for specific infinite families**—namely all odd squarefree moduli with $\omega(u) \le 3$ (zero exceptions) and prime powers $p^m$ under an explicit Kummer–Legendre bound—together with an exact `↔` equivalence reducing the divisibility property to `InCleanClosure u = (ℤ/uℤ)ˣ`, a **single-hypothesis reduction** for Route 1 ($u = 105p$, $\omega(u) = 4, \varphi(u)/u < 1/2$, $p > 420$) reducing full clean closure and divisibility unconditionally to the finite stabilizer cold-start base `HasColdStart105 p 130`, and **17 standalone formal audit modules** (`Audit/*.lean`) proving unconditional elementary, automaton, coupled-automaton zero-entropy, CRT mod-105 stabilizer-upgrade ($11, 13 \in H$ for $d \in \{1, 2\}$ and $17, 19 \in H$ for $d=1, p \equiv 3 \pmod 4$), and pigeonhole exclusions ($\omega \le 4, 5$ with $3 \nmid u$). Note that `InCleanClosure` ($C$) is strictly weaker than `IsStabilizer` ($H$), so full `HasColdStart105 p 130` ($[1, 130] \subseteq H$) for all $p > 420$ and the general case $\omega(u) \ge 4$ remain **open**.
 
 ---
 
@@ -14,9 +14,9 @@ A self-contained **pure Lean 4.36.0** formalization (zero Mathlib, zero external
 # Build the main proof chain (OeisA380328)
 lake build OeisA380328
 
-# Run full verification: build OeisA380328 & Archive, verify all 15 standalone Audit/*.lean
-# modules, assert all 83 + 28 + 193 = 304 #print axioms entries use only
-# {propext, Classical.choice, Quot.sound}, and scan all 54 .lean files for forbidden
+# Run full verification: build OeisA380328 & Archive, verify all 17 standalone Audit/*.lean
+# modules, assert all 83 + 28 + 210 = 321 #print axioms entries use only
+# {propext, Classical.choice, Quot.sound}, and scan all 56 .lean files for forbidden
 # keywords or external imports.
 ./verify_all.sh
 ```
@@ -33,8 +33,8 @@ The repository separates the **active main proof chain** (`OeisA380328`, default
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **`OeisA380328`** (default) | 28 | 37,498 | 807 | **83** | Active main proof chain + `Statements.lean` |
 | **`Archive`** (optional) | 11 | 11,399 | 168 | **28** | Archived exploratory / superseded branches |
-| **`Audit`** (standalone) | 15 | 25,250 | 852 | **193** | Unconditional elementary, automaton, reef, & frontier audit modules |
-| **Total** | **54** | **74,147** | **1,827** | **304** | Zero Mathlib, 0 warnings, standard axioms only |
+| **`Audit`** (standalone) | 17 | 29,452 | 1,064 | **210** | Unconditional elementary, automaton, CRT-upgrade, & frontier audit modules |
+| **Total** | **56** | **78,349** | **2,039** | **321** | Zero Mathlib, 0 warnings, standard axioms only |
 
 ---
 
@@ -58,8 +58,10 @@ Each file in `Audit/` is a zero-import, standalone pure Lean 4.36.0 module verif
 
 | Module (`Audit/*.lean`) | Audited `#print axioms` | Verified Mathematical Content |
 | :--- | :---: | :--- |
-| `O2UnconditionalClosures.lean` | 9 | Unconditional clean-closure cold-start $[1, 130] \subseteq C$ for $u = 105p$ ($p_{\min}(105p) > 130$, $p > 420$); unconditional pigeonhole exclusion of $P \in [94, \sqrt{3u})$ and $[108, \sqrt{3u})$ for $\omega(u) \le 4, 3 \nmid u$ |
-| `CoupledAutomatonClosure.lean` | 12 | Exact coupled-automaton zero-entropy closure (Q2) and $G_Q$ horseshoe / branching structural analysis |
+| `TaskP2CRTStabilizerUpgrade.lean` | 10 | Unconditional CRT mod-105 stabilizer upgrades for $u = 105p$: $11, 13 \in H$ for both $d = \gcd(12, \operatorname{ord}_p(2)) = 1$ ($G_{\max}=28$) and $d = 2$ (paired cosets $G_{\max}=30$); $17, 19 \in H$ for $d = 1, p \equiv 3 \pmod 4$ (covering all Mersenne primes $p > 420$); full-kernel $[1, 83] \subseteq H$; and $\omega(u) \le 5, 3 \nmid u$ pigeonhole exclusion of $P \in [362, \sqrt{3u})$ |
+| `TaskO1CoupledZeroEntropy.lean` | 7 | Pure kernel `rfl` zero-entropy closures for $Q_2 = (13, 17, 19, 23, 31)$ (zero-window, 22 isolated rational cycles $d \in \{1,3,15,63\}$, no dirty orbit for $u > 63$ or $\gcd(u,105)=1$ under $13 p_{\min} > 4u$), $Q_4 = (17, 19, 23, 29, 31)$ (`forbid_00` / $4 p_{\min} > u$, 20 isolated cycles $d \in \{1,3,15\}$), and automatic 6-prime $(13,17,19,23,29,31)$ closure |
+| `O2UnconditionalClosures.lean` | 9 | Unconditional clean-closure cold-start $[1, 130] \subseteq C$ for $u = 105p$ ($p_{\min}(105p) \ge 131$, $p > 420$); unconditional pigeonhole exclusion of $P \in [94, \sqrt{3u})$ and $[108, \sqrt{3u})$ for $\omega(u) \le 4, 3 \nmid u$ |
+| `CoupledAutomatonClosure.lean` | 12 | Exact coupled-automaton forward `outRank` closure for $G_3/G_5/G_7$ and $G_{11,13,17,19}$ (12,285 states), proving $105 \nmid u \implies p_{\min} \le 7 \lor 3 p_{\min} \le 4u$ and $u = 105p \implies p_{\min} \le 4u/11$ |
 | `TaskJUnconditionalClosure.lean` | 21 | Unconditional elimination of $p_{\min} = 23$ when $3 \nmid u$ ($p_{\min} \ge 29$), Mersenne-23 impossibility for $u \ge 6486$, and forced divisors $373065 \mid u$ when $p_{\min} = 23$ |
 | `TaskKUnconditionalClosure.lean` | 18 | Unconditional elimination of $p_{\min} \in \{11, 13, 17, 19\}$ ($u \ge 43691$), Type I/III forced-clean theorems, $p_{\min} < u/2$, balance identity for $|D_1|$, prime-power kernel collapse, Zone 2 single-coset reduction, and Gap B dyadic exclusion windows |
 | `TaskHAndReefLockout.lean` | 12 | General reef external NQR lockout, 2-adic mod-$q$ coupling, and explicit verification for $q \in \{23, 47, 71\}$ |
@@ -75,7 +77,7 @@ Each file in `Audit/` is a zero-import, standalone pure Lean 4.36.0 module verif
 | `TrilinearKaratsubaCore.lean` | 9 | Pure-integer trilinear / Karatsuba exponential-sum core inequalities |
 
 ### Remaining Open Fronts for $\omega(u) \ge 4$
-- **Route 1 ($u = 105p$, $p > 420$)**: Both the $4u$ and $(18/5)u$ stabilizer cascade steps and the $(18/5)$ multi-shift contradiction are **100% unconditional** in `OeisA380328/`, and `Audit/O2UnconditionalClosures.lean` unconditionally proves $[1, 130] \subseteq C$ (`InCleanClosure`). Upgrading $[1, 130] \subseteq C$ to the stabilizer base `HasColdStart105 p 130` ($[1, 130] \subseteq H$) — plus the 78 finite primes $11 \le p \le 420$ — remains the exact bottleneck for closing $u = 105p$.
+- **Route 1 ($u = 105p$, $p > 420$)**: Both the $4u$ and $(18/5)u$ stabilizer cascade steps and the $(18/5)$ multi-shift contradiction are **100% unconditional** in `OeisA380328/`, `Audit/O2UnconditionalClosures.lean` unconditionally proves $[1, 130] \subseteq C$, and `Audit/TaskP2CRTStabilizerUpgrade.lean` unconditionally upgrades $11, 13 \in H$ for $d \in \{1, 2\}$ and $17, 19 \in H$ for $d = 1, p \equiv 3 \pmod 4$. Upgrading the remaining cases ($d \in \{3, 4, 6, 12\}$ and $[89, 127] \subseteq H$) to full `HasColdStart105 p 130` — plus the 78 finite primes $11 \le p \le 420$ — remains open.
 - **General $\omega(u) \ge 4$**: Full resolution for arbitrary odd squarefree $u$ with $\omega(u) \ge 4$ remains open.
 
 ---
