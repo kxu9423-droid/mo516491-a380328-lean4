@@ -1,6 +1,9 @@
 name = "mo516491_a380328"
-version = "0.2.0"
+version = "0.4.0"
 defaultTargets = ["OeisA380328"]
 
 [[lean_lib]]
 name = "OeisA380328"
+
+[[lean_lib]]
+name = "Archive"

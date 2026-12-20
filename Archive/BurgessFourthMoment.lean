@@ -1,4 +1,4 @@
-import OeisA380328.SpectralCosetMixing
+import Archive.SpectralCosetMixing
 
 namespace OeisA380328
 

@@ -1,4 +1,4 @@
-import OeisA380328.AnalyticBridge
+import Archive.AnalyticBridge
 
 namespace OeisA380328
 

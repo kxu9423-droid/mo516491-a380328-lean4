@@ -1,4 +1,4 @@
-import OeisA380328.IndexThreeCollapse
+import Archive.IndexThreeCollapse
 
 namespace OeisA380328
 

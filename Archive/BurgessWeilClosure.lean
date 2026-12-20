@@ -1,4 +1,4 @@
-import OeisA380328.StepanovWeil
+import Archive.StepanovWeil
 
 namespace OeisA380328
 

@@ -1,4 +1,4 @@
-import OeisA380328.BurgessWeilClosure
+import Archive.BurgessWeilClosure
 
 namespace OeisA380328
 

@@ -1,4 +1,4 @@
-import OeisA380328.StepanovPoly
+import Archive.StepanovPoly
 
 namespace OeisA380328
 

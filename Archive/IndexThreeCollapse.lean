@@ -1,4 +1,4 @@
-import OeisA380328.SafePrimeSemiprimes
+import Archive.SafePrimeSemiprimes
 
 namespace OeisA380328
 

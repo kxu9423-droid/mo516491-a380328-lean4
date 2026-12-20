@@ -1,4 +1,4 @@
-import OeisA380328.BurgessFourthMoment
+import Archive.BurgessFourthMoment
 
 namespace OeisA380328
 
