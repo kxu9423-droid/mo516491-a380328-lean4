@@ -4,7 +4,7 @@
 
 A self-contained **pure Lean 4.36.0** formalization (zero Mathlib, zero external imports, zero `sorry`, zero `native_decide`, zero warnings, strictly standard axioms `[propext, Classical.choice, Quot.sound]`) studying the conjecture on 2-dense squarefree numbers from [MathOverflow #516491](https://mathoverflow.net/questions/516491/conjecture-on-2-dense-squarefree-numbers-a380328) ([OEIS A380328](https://oeis.org/A380328)).
 
-> **Scope & Status Note**: For the original MO #516491 conjecture, the number of prime factors $\omega(u)$ of the odd half-period $u = b(n)/2$ is not bounded a priori. The theorems proved here establish **unconditional results for specific infinite families**—namely **all odd prime powers $u = p^m$ ($\forall p \ge 3, \forall m \ge 1$, zero exceptions)** and all odd squarefree moduli with $\omega(u) \le 3$ (zero exceptions)—together with an exact `↔` equivalence reducing the divisibility property to `InCleanClosure u = (ℤ/uℤ)ˣ`, a **single-hypothesis reduction** for Route 1 ($u = 105p$, $\omega(u) = 4, \varphi(u)/u < 1/2$, $p > 420$) reducing full clean closure and divisibility unconditionally to the finite stabilizer cold-start base `HasColdStart105 p 130`, and **18 standalone formal audit modules** (`Audit/*.lean`) proving unconditional zero-exception prime-power closure, elementary, automaton, coupled-automaton zero-entropy, CRT mod-105 stabilizer-upgrade ($11, 13 \in H$ for $d \in \{1, 2\}$ and $17, 19 \in H$ for $d=1, p \equiv 3 \pmod 4$), and pigeonhole exclusions ($\omega \le 4, 5$ with $3 \nmid u$). Note that `InCleanClosure` ($C$) is strictly weaker than `IsStabilizer` ($H$), so full `HasColdStart105 p 130` ($[1, 130] \subseteq H$) for all $p > 420$ and the general case $\omega(u) \ge 4$ remain **open**.
+> **Scope & Status Note**: For the original MO #516491 conjecture, the number of prime factors $\omega(u)$ of the odd half-period $u = b(n)/2$ is not bounded a priori. The theorems proved here establish **unconditional results for specific infinite families**—namely **all odd prime powers $u = p^m$ ($\forall p \ge 3, \forall m \ge 1$, zero exceptions)** and all odd squarefree moduli with $\omega(u) \le 3$ (zero exceptions)—together with an exact `↔` equivalence reducing the divisibility property to `InCleanClosure u = (ℤ/uℤ)ˣ`, a **single-hypothesis reduction** for Route 1 ($u = 105p$, $\omega(u) = 4, \varphi(u)/u < 1/2$, $p > 420$) reducing full clean closure and divisibility unconditionally to the finite stabilizer cold-start base `HasColdStart105 p 130`, and **19 standalone formal audit modules** (`Audit/*.lean`) proving unconditional zero-exception prime-power closure, Wall 3 unconditional breakthroughs (full-kernel `HasColdStart105 p 130` closure, $d=12$ single-coset elimination for $u=105p$, 2-line killer-family extremal coset refutation, and subcritical zero-entropy closures), elementary, automaton, CRT mod-105 stabilizer-upgrade ($11, 13 \in H$ for $d \in \{1, 2\}$ and $17, 19 \in H$ for $d=1, p \equiv 3 \pmod 4$), and pigeonhole exclusions ($\omega \le 4, 5$ with $3 \nmid u$). Note that `InCleanClosure` ($C$) is strictly weaker than `IsStabilizer` ($H$), so non-full-kernel `HasColdStart105 p 130` ($[1, 130] \subseteq H$) for all $p > 420$ and the general case $\omega(u) \ge 4$ remain **open**.
 
 ---
 
@@ -14,9 +14,9 @@ A self-contained **pure Lean 4.36.0** formalization (zero Mathlib, zero external
 # Build the main proof chain (OeisA380328)
 lake build OeisA380328
 
-# Run full verification: build OeisA380328 & Archive, verify all 18 standalone Audit/*.lean
-# modules, assert all 83 + 28 + 216 = 327 #print axioms entries use only
-# {propext, Classical.choice, Quot.sound}, and scan all 57 .lean files for forbidden
+# Run full verification: build OeisA380328 & Archive, verify all 19 standalone Audit/*.lean
+# modules, assert all 83 + 28 + 234 = 345 #print axioms entries use only
+# {propext, Classical.choice, Quot.sound}, and scan all 58 .lean files for forbidden
 # keywords or external imports.
 ./verify_all.sh
 ```
@@ -33,8 +33,8 @@ The repository separates the **active main proof chain** (`OeisA380328`, default
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **`OeisA380328`** (default) | 28 | 37,498 | 807 | **83** | Active main proof chain + `Statements.lean` |
 | **`Archive`** (optional) | 11 | 11,399 | 168 | **28** | Archived exploratory / superseded branches |
-| **`Audit`** (standalone) | 18 | 30,686 | 1,101 | **216** | Unconditional all-prime-powers, elementary, automaton, CRT-upgrade, & frontier audit modules |
-| **Total** | **57** | **79,583** | **2,076** | **327** | Zero Mathlib, 0 warnings, standard axioms only |
+| **`Audit`** (standalone) | 19 | 33,692 | 1,231 | **234** | Unconditional all-prime-powers, Wall 3 closures, elementary, automaton, CRT-upgrade, & frontier audit modules |
+| **Total** | **58** | **82,589** | **2,206** | **345** | Zero Mathlib, 0 warnings, standard axioms only |
 
 ---
 
@@ -58,6 +58,7 @@ Each file in `Audit/` is a zero-import, standalone pure Lean 4.36.0 module verif
 
 | Module (`Audit/*.lean`) | Audited `#print axioms` | Verified Mathematical Content |
 | :--- | :---: | :--- |
+| `TaskS1Wall3Unconditional.lean` | 18 | **Wall 3 unconditional breakthroughs**: (A) 5- & 6-candidate mod-105 full covering ($M(H) \le 3p-2 < 4u/140$ and $(5p-1)/2 < 4u/168$), closing full-kernel `HasColdStart105 p 130`; (B) zero-exception elimination of single-coset dirty solutions $D = d_0\langle 2\rangle$ for all $u = 105p$ ($p > 19$, incl. $q_0 \in K$); (C) 2-line killer-family extremal coset refutation $u - 8 = (2^m - 3)(2^m + 3)$ for all $u = 2^{2m}-1$ ($m \ge 3$) and $j=0$ redundancy; (D) pure-kernel HubGraph zero-entropy closures for `Q_{1,alt37}` (22 states, $D_{\text{cyc}}=\{1,3\}$) and subcritical $(13,17,19,23,53)$ (154 states, $D_{\text{cyc}}=\{1,3,15,63\}$) |
 | `TaskR1AllPrimePowers.lean` | 6 | **Zero-exception unconditional full clean closure for ALL odd prime powers $u = p^m$ ($\forall p \ge 3$ prime, $\forall m \ge 1$)**: supersedes $m \le 6 \lor 4p^{m-1} \le 9\cdot 2^{p-1}$ via modular-inverse pigeonhole $(P-1)^2 \ge 3u$, inductive $2$-adic divisibility $2^n \mid r_1$, and unified shift knockout $jP + u = 2^B(P - q) < 2u$ |
 | `TaskP2CRTStabilizerUpgrade.lean` | 10 | Unconditional CRT mod-105 stabilizer upgrades for $u = 105p$: $11, 13 \in H$ for both $d = \gcd(12, \operatorname{ord}_p(2)) = 1$ ($G_{\max}=28$) and $d = 2$ (paired cosets $G_{\max}=30$); $17, 19 \in H$ for $d = 1, p \equiv 3 \pmod 4$ (covering all Mersenne primes $p > 420$); full-kernel $[1, 83] \subseteq H$; and $\omega(u) \le 5, 3 \nmid u$ pigeonhole exclusion of $P \in [362, \sqrt{3u})$ |
 | `TaskO1CoupledZeroEntropy.lean` | 7 | Pure kernel `rfl` zero-entropy closures for $Q_2 = (13, 17, 19, 23, 31)$ (zero-window, 22 isolated rational cycles $d \in \{1,3,15,63\}$, no dirty orbit for $u > 63$ or $\gcd(u,105)=1$ under $13 p_{\min} > 4u$), $Q_4 = (17, 19, 23, 29, 31)$ (`forbid_00` / $4 p_{\min} > u$, 20 isolated cycles $d \in \{1,3,15\}$), and automatic 6-prime $(13,17,19,23,29,31)$ closure |
